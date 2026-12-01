@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "colaboramas-frontend",
+    "name": "Agora",
     "slug": "colaboramas-frontend",
-    "version": "1.0.0",
+    "version": "0.2",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "colaboramasfrontend",
@@ -10,7 +10,8 @@
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.anonymous.colaboramasfrontend"
+      "bundleIdentifier": "com.anonymous.colaboramasfrontend",
+      "buildNumber": "2"
     },
     "android": {
       "adaptiveIcon": {
@@ -21,7 +22,8 @@
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "package": "com.anonymous.colaboramasfrontend"
+      "package": "com.anonymous.colaboramasfrontend",
+      "versionCode": 2
     },
     "web": {
       "output": "static",
