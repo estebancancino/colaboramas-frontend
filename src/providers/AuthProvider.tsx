@@ -1,6 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import React, { createContext, ReactNode, useEffect, useState } from "react";
-import api from "../../client";
+import React, { createContext, ReactNode, useEffect, useRef, useState } from "react";
+import api, { setUnauthorizedHandler } from "../../client";
 import { useUser } from "../hooks/useUser";
 import { showAlert } from "../utils/alerts";
 
@@ -41,15 +41,26 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         api.defaults.headers.common["Authorization"] = `Bearer ${token}`;
 
         try {
-          const { data: user } = await api.get("/auth/me");
+          const { data: user } = await api.get("/auth/me", { skipAuthCheck: true });
 
           await AsyncStorage.setItem(AUTHUSER, JSON.stringify(user));
           setUser(user);
           setIsAuthenticated(true);
-        } catch (err) {
-          await AsyncStorage.multiRemove([AUTHTOKEN, AUTHUSER]);
-          setUser(undefined);
-          setIsAuthenticated(false);
+        } catch (err: any) {
+          const status = err?.response?.status;
+          const storedUser = await AsyncStorage.getItem(AUTHUSER);
+          if ((status === 401 || status === 403) || !storedUser) {
+            // Token vencido/inválido o cuenta deshabilitada: hay que volver a iniciar sesión
+            await AsyncStorage.multiRemove([AUTHTOKEN, AUTHUSER]);
+            delete api.defaults.headers.common["Authorization"];
+            setUser(undefined);
+            setIsAuthenticated(false);
+          } else {
+            // Sin conexión o servidor caído: se mantiene la sesión guardada en vez de
+            // expulsar al usuario; las pantallas mostrarán su error y reintentarán.
+            setUser(JSON.parse(storedUser));
+            setIsAuthenticated(true);
+          }
         }
       } catch (e) {
         console.error("Error loading auth state:", e);
@@ -59,6 +70,33 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     };
 
     loadAuthState();
+  }, []);
+
+  // Un 401/403 en cualquier petición puede ser token vencido o falta de permiso:
+  // se confirma con /auth/me y solo si también falla se cierra la sesión.
+  const checkingSession = useRef(false);
+  useEffect(() => {
+    setUnauthorizedHandler(async () => {
+      if (checkingSession.current) return;
+      if (!api.defaults.headers.common["Authorization"]) return;
+      checkingSession.current = true;
+      try {
+        await api.get("/auth/me", { skipAuthCheck: true });
+        // Sesión válida: era un 403 por permisos, no se hace nada
+      } catch (err: any) {
+        const status = err?.response?.status;
+        if (status === 401 || status === 403) {
+          await AsyncStorage.multiRemove([AUTHTOKEN, AUTHUSER, "cached_users"]);
+          delete api.defaults.headers.common["Authorization"];
+          setUser(undefined);
+          setIsAuthenticated(false);
+          showAlert("Tu sesión expiró", "Vuelve a iniciar sesión para continuar.");
+        }
+      } finally {
+        checkingSession.current = false;
+      }
+    });
+    return () => setUnauthorizedHandler(null);
   }, []);
 
   const signIn = async (email: string, password: string) => {
