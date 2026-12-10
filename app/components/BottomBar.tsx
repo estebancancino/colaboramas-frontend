@@ -11,7 +11,7 @@ const BAR_HEIGHT = Platform.OS === "web" ? 70 : 64;
 
 export default function BottomBar() {
   const router = useRouter();
-  const { items, currentRoute } = useBottomBarItems();
+  const { items, isActive: isItemActive } = useBottomBarItems();
   const insets = useSafeAreaInsets();
 
   if (items.length === 0) return null;
@@ -32,7 +32,7 @@ export default function BottomBar() {
       },]}
     >
       {items.map((item, index) => {
-        const isActive = currentRoute.includes(item.route.replace("/", ""));
+        const isActive = isItemActive(item);
 
         return (
           <TouchableOpacity
