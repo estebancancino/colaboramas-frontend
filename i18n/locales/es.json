@@ -14,7 +14,12 @@
       "Charla": "Charla",
       "Conferencia": "Conferencia"
     },
-    "back": "Volver"
+    "back": "Volver",
+    "place": "Lugar",
+    "date": "Fecha",
+    "type": "Tipo",
+    "description": "Descripción",
+    "loadError": "No se pudieron cargar los eventos."
   },
   "settings": {
     "title": "Configuración",
@@ -58,21 +63,19 @@
     "title": "Contactos",
     "description": "Gestiona tus solicitudes de contacto.",
     "tabs": {
+      "aceptadas": "Aceptadas",
       "recibidas": "Recibidas",
-      "enviadas": "Enviadas",
-      "contestadas": "Contestadas"
+      "enviadas": "Enviadas"
     },
-    "empty": "No hay solicitudes {{type}}.",
     "actions": {
       "accept": "Aceptar",
       "reject": "Rechazar",
-      "report": "Reportar"
+      "report": "Reportar",
+      "communicate": "Comunicarse"
     },
     "status": {
       "pending": "Pendiente",
-      "accepted": "Aceptada",
       "rejected": "Rechazada",
-      "youAccepted": "La aceptaste",
       "youRejected": "La rechazaste"
     },
     "confirm": {
@@ -86,6 +89,18 @@
       "reportDone": "Reporte enviado. Gracias por avisarnos.",
       "reportError": "No se pudo enviar el reporte.",
       "respondError": "No se pudo responder la solicitud."
+    },
+    "empty": {
+      "aceptadas": "Todavía no tienes contactos aceptados.",
+      "recibidas": "No tienes solicitudes recibidas.",
+      "enviadas": "No has enviado solicitudes."
+    },
+    "noEmailApp": "No se encontró una app de correo. Escríbele a {{email}}.",
+    "emailNotice": {
+      "title": "Escribir a {{name}}",
+      "body": "Se abrirá la lista de apps de correo. Para que {{name}} te reconozca, envíalo desde el correo con que te registraste en Agora: {{myEmail}}.\n\nSi tu app de correo tiene varias cuentas, elige esa en el campo \"De\".",
+      "open": "Abrir correo",
+      "chooserTitle": "Elige tu app de correo"
     }
   },
   "search": {
@@ -129,6 +144,175 @@
       "proyectos": "Proyectos",
       "ciudad": "Ciudad",
       "pais": "País"
+    }
+  },
+  "common": {
+    "loading": "Cargando...",
+    "all": "Todos",
+    "cancel": "Cancelar",
+    "back": "Volver",
+    "error": "Error",
+    "success": "Éxito",
+    "photo": "Foto",
+    "active": "Activo",
+    "inactive": "Inactivo",
+    "activePlural": "Activos",
+    "inactivePlural": "Inactivos",
+    "details": "Detalles",
+    "viewDetails": "Ver detalles",
+    "close": "Cerrar",
+    "errorWithMessage": "Error: {{message}}",
+    "noOptions": "No hay opciones disponibles",
+    "loadingUsers": "Cargando usuarios...",
+    "loadMore": "Cargar más",
+    "someone": "usuario"
+  },
+  "events": {
+    "title": "Eventos",
+    "subtitle": "Encuentra eventos y concursos",
+    "searchPlaceholder": "Buscar por título o descripción",
+    "empty": "No se encontraron eventos.",
+    "create": "Crear evento"
+  },
+  "createEvent": {
+    "subtitle": "Rellena los datos del evento",
+    "titleLabel": "Título",
+    "titlePlaceholder": "Ej. Charla: Nuevas tendencias en IA",
+    "selectDate": "Seleccionar fecha y hora",
+    "placePlaceholder": "Ej. Auditorio B",
+    "image": "Imagen (URL)",
+    "descriptionPlaceholder": "Descripción corta del evento",
+    "creating": "Creando...",
+    "titleRequired": "El título es obligatorio.",
+    "created": "Evento creado correctamente.",
+    "viewEvent": "Ver evento",
+    "createError": "No se pudo crear el evento"
+  },
+  "notification": {
+    "newMessage": "Nuevo mensaje de {{name}}: {{message}}"
+  },
+  "auth": {
+    "login": {
+      "title": "Iniciar sesión",
+      "subtitle": "Conéctate con la comunidad académica y comparte tu experiencia",
+      "submitting": "Ingresando...",
+      "noAccount": "¿No tienes cuenta? Regístrate",
+      "missingFields": "Debes ingresar tu correo y contraseña",
+      "invalidEmailTitle": "Correo inválido",
+      "invalidEmailBody": "Ingresa un correo electrónico válido.",
+      "shortPasswordTitle": "Contraseña demasiado corta",
+      "shortPasswordBody": "La contraseña debe tener al menos 6 caracteres.",
+      "timeout": "El servidor no respondió. Verifica tu conexión o intenta más tarde.",
+      "wrongCredentials": "Correo o contraseña incorrectos. Verifica tus datos e inténtalo nuevamente."
+    },
+    "fields": {
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "name": "Nombre completo",
+      "confirmPassword": "Repetir contraseña"
+    },
+    "preregister": {
+      "title": "Conecta con tu comunidad",
+      "subtitle": "La plataforma que une investigadores y comunicadores para crear colaboraciones",
+      "academicTitle": "Investigadores",
+      "academicSubtitle": "Académicos y estudiantes de postgrado",
+      "shareInterests": "Comparte intereses y proyectos",
+      "connectResearchers": "Conecta con otros investigadores",
+      "discoverEvents": "Conoce eventos y concursos",
+      "communicatorTitle": "Comunicador/a",
+      "communicatorSubtitle": "Periodistas, divulgadores y profesionales de comunicación",
+      "connectWithResearchers": "Conecta con investigadores"
+    },
+    "register": {
+      "title": "Crear cuenta",
+      "submit": "Registrarse",
+      "haveAccount": "¿Ya tienes cuenta? Inicia sesión",
+      "nameRequired": "El nombre es obligatorio",
+      "invalidEmail": "Correo inválido",
+      "shortPassword": "La contraseña debe tener al menos 6 caracteres",
+      "passwordMismatch": "Las contraseñas no coinciden",
+      "failedTitle": "No se pudo crear la cuenta",
+      "failedBody": "Revisa tus datos. Si el correo ya está registrado, inicia sesión."
+    },
+    "session": {
+      "expiredTitle": "Tu sesión expiró",
+      "expiredBody": "Vuelve a iniciar sesión para continuar."
+    }
+  },
+  "completeProfile": {
+    "title": "Completa tu perfil",
+    "uploadImage": "Subir imagen",
+    "changePhoto": "Cambiar foto",
+    "researchFields": "Campos de investigación",
+    "interestLines": "Líneas de interés",
+    "education": "Historial educativo",
+    "institution": "Institución",
+    "degree": "Título / Grado",
+    "remove": "Eliminar",
+    "addEducation": "Agregar educación",
+    "motivationsPlaceholder": "¿Qué te motiva?",
+    "activities": "Actividades personales",
+    "activitiesPlaceholder": "¿Qué te gusta hacer?",
+    "projects": "Proyectos recientes",
+    "projectsPlaceholder": "Menciona algunos proyectos",
+    "acceptTerms": "He leído y acepto los",
+    "terms": "términos y condiciones",
+    "saving": "Guardando...",
+    "save": "Guardar perfil",
+    "skip": "Omitir por ahora",
+    "permissionTitle": "Permiso requerido",
+    "permissionBody": "Debes permitir acceso a la galería para elegir una foto.",
+    "pickerError": "No se pudo abrir el selector de imágenes.",
+    "missingStepTitle": "Falta un paso",
+    "mustAcceptTerms": "Debes aceptar los términos y condiciones.",
+    "mustSelectField": "Selecciona al menos un campo de investigación o una línea de interés.",
+    "createdTitle": "¡Perfil creado!",
+    "createdBody": "Tu perfil quedó guardado. Ya puedes buscar personas y contactarlas.",
+    "saveErrorTitle": "No se pudo guardar el perfil",
+    "imageError": "No se pudo subir la foto. Prueba con otra imagen o continúa sin foto.",
+    "connectionError": "Revisa tu conexión e inténtalo de nuevo."
+  },
+  "admin": {
+    "panelTitle": "Panel de administración",
+    "panelSubtitle": "Herramientas de moderación y métricas",
+    "nav": {
+      "summary": "Resumen",
+      "users": "Usuarios",
+      "events": "Eventos"
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "registeredUsers": "Usuarios registrados",
+      "registeredEvents": "Eventos registrados",
+      "usersByRole": "Usuarios por rol",
+      "eventsByType": "Eventos por tipo",
+      "usersByCountry": "Usuarios por país (top 8)"
+    },
+    "users": {
+      "searchPlaceholder": "Buscar por nombre, email o país",
+      "academic": "Investigador",
+      "communicator": "Comunicador",
+      "statusError": "No se pudo actualizar el estado del usuario",
+      "roleError": "No se pudo cambiar el rol"
+    },
+    "user": {
+      "email": "Email",
+      "role": "Rol",
+      "editRole": "Editar rol",
+      "selectRole": "Seleccionar rol",
+      "roleUpdated": "Rol actualizado correctamente",
+      "roleUpdateError": "No se pudo actualizar el rol",
+      "statusUpdated": "Estado actualizado correctamente",
+      "statusUpdateError": "No se pudo actualizar el estado"
+    },
+    "events": {
+      "statusError": "No se pudo actualizar el estado del evento",
+      "typeUpdated": "Tipo actualizado correctamente",
+      "typeError": "No se pudo cambiar el tipo de evento",
+      "editType": "Editar tipo",
+      "selectType": "Seleccionar tipo",
+      "editTitle": "Editar",
+      "editBody": "Implementa la edición completa en backend."
     }
   }
 }

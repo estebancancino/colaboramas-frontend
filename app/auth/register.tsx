@@ -1,10 +1,12 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { TouchableOpacity, Text, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import useRegister from "../../src/hooks/useRegister";
 import AuthLayout from "../layouts/authLayout";
 import FormField from "../components/FormField";
 export default function RegisterScreen() {
+  const { t } = useTranslation();
   const { role } = useLocalSearchParams<{ role?: string }>();
   const router = useRouter();
 
@@ -31,19 +33,19 @@ export default function RegisterScreen() {
   };
 
   return (
-    <AuthLayout title="Crear Cuenta" card cardGradient showLogo={false}>
+    <AuthLayout title={t("auth.register.title")} card cardGradient showLogo={false}>
       <View className="w-full space-y-2 ">
         <FormField
           value={name}
           onChangeText={setName}
-          placeholder="Nombre completo"
+          placeholder={t("auth.fields.name")}
           error={errors.name}
         />
 
         <FormField
           value={email}
           onChangeText={setEmail}
-          placeholder="Correo electrónico"
+          placeholder={t("auth.fields.email")}
           error={errors.email}
           keyboardType="email-address"
         />
@@ -51,7 +53,7 @@ export default function RegisterScreen() {
         <FormField
           value={password}
           onChangeText={setPassword}
-          placeholder="Contraseña"
+          placeholder={t("auth.fields.password")}
           secureTextEntry
           error={errors.password}
         />
@@ -59,7 +61,7 @@ export default function RegisterScreen() {
         <FormField
           value={confirmPassword}
           onChangeText={setConfirmPassword}
-          placeholder="Repetir contraseña"
+          placeholder={t("auth.fields.confirmPassword")}
           secureTextEntry
           error={errors.confirmPassword}
         />
@@ -75,13 +77,13 @@ export default function RegisterScreen() {
       bg-blue-500
     "
           >
-            Registrarse
+            {t("auth.register.submit")}
           </Text>
         </TouchableOpacity>
 
         <TouchableOpacity onPress={() => router.push("/auth/login")}>
           <Text className="text-center text-blue-300 underline text-sm mt-2">
-            ¿Ya tienes cuenta? Inicia sesión
+            {t("auth.register.haveAccount")}
           </Text>
         </TouchableOpacity>
       </View>

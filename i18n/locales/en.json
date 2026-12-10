@@ -14,7 +14,12 @@
       "Charla": "Talk",
       "Conferencia": "Conference"
     },
-    "back": "Back"
+    "back": "Back",
+    "place": "Place",
+    "date": "Date",
+    "type": "Type",
+    "description": "Description",
+    "loadError": "Events could not be loaded."
   },
   "settings": {
     "title": "Settings",
@@ -58,21 +63,19 @@
     "title": "Contacts",
     "description": "Manage your contact requests.",
     "tabs": {
+      "aceptadas": "Accepted",
       "recibidas": "Received",
-      "enviadas": "Sent",
-      "contestadas": "Replied"
+      "enviadas": "Sent"
     },
-    "empty": "There are no {{type}} requests.",
     "actions": {
       "accept": "Accept",
       "reject": "Reject",
-      "report": "Report"
+      "report": "Report",
+      "communicate": "Get in touch"
     },
     "status": {
       "pending": "Pending",
-      "accepted": "Accepted",
       "rejected": "Rejected",
-      "youAccepted": "You accepted it",
       "youRejected": "You rejected it"
     },
     "confirm": {
@@ -86,6 +89,18 @@
       "reportDone": "Report sent. Thanks for letting us know.",
       "reportError": "The report could not be sent.",
       "respondError": "The request could not be answered."
+    },
+    "empty": {
+      "aceptadas": "You don't have accepted contacts yet.",
+      "recibidas": "You don't have received requests.",
+      "enviadas": "You haven't sent any requests."
+    },
+    "noEmailApp": "No email app was found. Write to {{email}}.",
+    "emailNotice": {
+      "title": "Write to {{name}}",
+      "body": "Your list of email apps will open. So that {{name}} recognizes you, send it from the email you registered with in Agora: {{myEmail}}.\n\nIf your email app has several accounts, choose that one in the \"From\" field.",
+      "open": "Open email",
+      "chooserTitle": "Choose your email app"
     }
   },
   "bottomBar": {
@@ -129,6 +144,175 @@
       "proyectos": "Projects",
       "ciudad": "City",
       "pais": "Country"
+    }
+  },
+  "common": {
+    "loading": "Loading...",
+    "all": "All",
+    "cancel": "Cancel",
+    "back": "Back",
+    "error": "Error",
+    "success": "Success",
+    "photo": "Photo",
+    "active": "Active",
+    "inactive": "Inactive",
+    "activePlural": "Active",
+    "inactivePlural": "Inactive",
+    "details": "Details",
+    "viewDetails": "View details",
+    "close": "Close",
+    "errorWithMessage": "Error: {{message}}",
+    "noOptions": "No options available",
+    "loadingUsers": "Loading users...",
+    "loadMore": "Load more",
+    "someone": "user"
+  },
+  "events": {
+    "title": "Events",
+    "subtitle": "Find events and contests",
+    "searchPlaceholder": "Search by title or description",
+    "empty": "No events found.",
+    "create": "Create event"
+  },
+  "createEvent": {
+    "subtitle": "Fill in the event details",
+    "titleLabel": "Title",
+    "titlePlaceholder": "E.g. Talk: New trends in AI",
+    "selectDate": "Select date and time",
+    "placePlaceholder": "E.g. Auditorium B",
+    "image": "Image (URL)",
+    "descriptionPlaceholder": "Short description of the event",
+    "creating": "Creating...",
+    "titleRequired": "The title is required.",
+    "created": "Event created successfully.",
+    "viewEvent": "View event",
+    "createError": "The event could not be created"
+  },
+  "notification": {
+    "newMessage": "New message from {{name}}: {{message}}"
+  },
+  "auth": {
+    "login": {
+      "title": "Log in",
+      "subtitle": "Connect with the academic community and share your experience",
+      "submitting": "Logging in...",
+      "noAccount": "Don't have an account? Sign up",
+      "missingFields": "Enter your email and password",
+      "invalidEmailTitle": "Invalid email",
+      "invalidEmailBody": "Enter a valid email address.",
+      "shortPasswordTitle": "Password too short",
+      "shortPasswordBody": "The password must have at least 6 characters.",
+      "timeout": "The server did not respond. Check your connection or try again later.",
+      "wrongCredentials": "Incorrect email or password. Check your details and try again."
+    },
+    "fields": {
+      "email": "Email",
+      "password": "Password",
+      "name": "Full name",
+      "confirmPassword": "Repeat password"
+    },
+    "preregister": {
+      "title": "Connect with your community",
+      "subtitle": "The platform that brings researchers and communicators together to collaborate",
+      "academicTitle": "Researchers",
+      "academicSubtitle": "Academics and graduate students",
+      "shareInterests": "Share interests and projects",
+      "connectResearchers": "Connect with other researchers",
+      "discoverEvents": "Discover events and contests",
+      "communicatorTitle": "Communicator",
+      "communicatorSubtitle": "Journalists, science communicators and media professionals",
+      "connectWithResearchers": "Connect with researchers"
+    },
+    "register": {
+      "title": "Create account",
+      "submit": "Sign up",
+      "haveAccount": "Already have an account? Log in",
+      "nameRequired": "The name is required",
+      "invalidEmail": "Invalid email",
+      "shortPassword": "The password must have at least 6 characters",
+      "passwordMismatch": "The passwords do not match",
+      "failedTitle": "The account could not be created",
+      "failedBody": "Check your details. If the email is already registered, log in."
+    },
+    "session": {
+      "expiredTitle": "Your session expired",
+      "expiredBody": "Log in again to continue."
+    }
+  },
+  "completeProfile": {
+    "title": "Complete your profile",
+    "uploadImage": "Upload image",
+    "changePhoto": "Change photo",
+    "researchFields": "Research fields",
+    "interestLines": "Areas of interest",
+    "education": "Education",
+    "institution": "Institution",
+    "degree": "Degree",
+    "remove": "Remove",
+    "addEducation": "Add education",
+    "motivationsPlaceholder": "What motivates you?",
+    "activities": "Personal activities",
+    "activitiesPlaceholder": "What do you like to do?",
+    "projects": "Recent projects",
+    "projectsPlaceholder": "Mention some projects",
+    "acceptTerms": "I have read and accept the",
+    "terms": "terms and conditions",
+    "saving": "Saving...",
+    "save": "Save profile",
+    "skip": "Skip for now",
+    "permissionTitle": "Permission required",
+    "permissionBody": "Allow access to your gallery to choose a photo.",
+    "pickerError": "The image picker could not be opened.",
+    "missingStepTitle": "One more step",
+    "mustAcceptTerms": "You must accept the terms and conditions.",
+    "mustSelectField": "Select at least one research field or area of interest.",
+    "createdTitle": "Profile created!",
+    "createdBody": "Your profile was saved. You can now find people and contact them.",
+    "saveErrorTitle": "The profile could not be saved",
+    "imageError": "The photo could not be uploaded. Try another image or continue without a photo.",
+    "connectionError": "Check your connection and try again."
+  },
+  "admin": {
+    "panelTitle": "Admin panel",
+    "panelSubtitle": "Moderation tools and metrics",
+    "nav": {
+      "summary": "Summary",
+      "users": "Users",
+      "events": "Events"
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "registeredUsers": "Registered users",
+      "registeredEvents": "Registered events",
+      "usersByRole": "Users by role",
+      "eventsByType": "Events by type",
+      "usersByCountry": "Users by country (top 8)"
+    },
+    "users": {
+      "searchPlaceholder": "Search by name, email or country",
+      "academic": "Researcher",
+      "communicator": "Communicator",
+      "statusError": "The user's status could not be updated",
+      "roleError": "The role could not be changed"
+    },
+    "user": {
+      "email": "Email",
+      "role": "Role",
+      "editRole": "Edit role",
+      "selectRole": "Select role",
+      "roleUpdated": "Role updated successfully",
+      "roleUpdateError": "The role could not be updated",
+      "statusUpdated": "Status updated successfully",
+      "statusUpdateError": "The status could not be updated"
+    },
+    "events": {
+      "statusError": "The event's status could not be updated",
+      "typeUpdated": "Type updated successfully",
+      "typeError": "The event type could not be changed",
+      "editType": "Edit type",
+      "selectType": "Select type",
+      "editTitle": "Edit",
+      "editBody": "Full editing is not available yet."
     }
   }
 }

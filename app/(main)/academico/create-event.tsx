@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   View,
   Text,
@@ -20,6 +21,7 @@ import { toLocalDateTimeString } from "../../../src/utils/date";
 // DateTimePickerModal will be required lazily (only on native platforms)
 
 export default function CreateEventScreen() {
+  const { t } = useTranslation();
   const router = useRouter();
   const [title, setTitle] = useState("");
   const [type, setType] = useState<"Congreso" | "Concurso" | "Charla" | "Conferencia">("Congreso");
@@ -41,7 +43,7 @@ export default function CreateEventScreen() {
   };
 
   const submit = () => {
-    if (!title.trim()) return Alert.alert("Error", "El título es obligatorio.");
+    if (!title.trim()) return Alert.alert(t("common.error"), t("createEvent.titleRequired"));
     // Build payload matching backend expectations
     const payload = {
       title: title.trim(),
@@ -58,13 +60,13 @@ export default function CreateEventScreen() {
         setSubmitting(true);
         const res = await api.post("/events", payload);
         console.log("Event created:", res.data);
-        Alert.alert("Éxito", "Evento creado correctamente.", [
-          { text: "Ver evento", onPress: () => router.push(`/academico/event/${res.data.id}`) },
-          { text: "Volver", onPress: () => router.back(), style: "cancel" },
+        Alert.alert(t("common.success"), t("createEvent.created"), [
+          { text: t("createEvent.viewEvent"), onPress: () => router.push(`/academico/event/${res.data.id}`) },
+          { text: t("common.back"), onPress: () => router.back(), style: "cancel" },
         ]);
       } catch (err: any) {
         console.error("Error creating event:", err);
-        Alert.alert("Error", err?.response?.data?.message ?? err?.message ?? "No se pudo crear el evento");
+        Alert.alert(t("common.error"), err?.response?.data?.message ?? err?.message ?? t("createEvent.createError"));
       } finally {
         setSubmitting(false);
       }
@@ -77,21 +79,21 @@ export default function CreateEventScreen() {
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
       <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
         <LinearGradient colors={[lightTheme.colors["primary-purple"], "#9b5aff"]} style={styles.header}>
-          <Text style={styles.headerTitle}>Crear evento</Text>
-          <Text style={styles.headerSubtitle}>Rellena los datos del evento</Text>
+          <Text style={styles.headerTitle}>{t("events.create")}</Text>
+          <Text style={styles.headerSubtitle}>{t("createEvent.subtitle")}</Text>
         </LinearGradient>
 
         <View style={styles.formCard}>
-          <Text style={styles.label}>Título</Text>
+          <Text style={styles.label}>{t("createEvent.titleLabel")}</Text>
           <TextInput
             value={title}
             onChangeText={setTitle}
-            placeholder="Ej. Charla: Nuevas tendencias en IA"
+            placeholder={t("createEvent.titlePlaceholder")}
             style={styles.input}
             placeholderTextColor="#999"
           />
 
-          <Text style={styles.label}>Tipo</Text>
+          <Text style={styles.label}>{t("event.type")}</Text>
           <View style={styles.pillsRow}>
             {(["Congreso", "Concurso", "Charla", "Conferencia"] as const).map((p) => (
               <TouchableOpacity
@@ -102,14 +104,14 @@ export default function CreateEventScreen() {
                 ]}
                 onPress={() => setType(p)}
               >
-                <Text style={[styles.pillText, type === p && { color: "#fff", fontWeight: "700" }]}>{p}</Text>
+                <Text style={[styles.pillText, type === p && { color: "#fff", fontWeight: "700" }]}>{t(`event.types.${p}`)}</Text>
               </TouchableOpacity>
             ))}
           </View>
 
-          <Text style={styles.label}>Fecha</Text>
+          <Text style={styles.label}>{t("event.date")}</Text>
           <TouchableOpacity onPress={showDatePicker} style={[styles.input, { justifyContent: 'center' }]}> 
-            <Text style={{ color: date ? '#222' : '#999' }}>{date ? new Date(date).toLocaleString() : 'Seleccionar fecha y hora'}</Text>
+            <Text style={{ color: date ? '#222' : '#999' }}>{date ? new Date(date).toLocaleString() : t("createEvent.selectDate")}</Text>
           </TouchableOpacity>
           {Platform.OS === 'web' ? (
             // Use native HTML datetime-local input on web
@@ -152,17 +154,17 @@ export default function CreateEventScreen() {
             })()
           )}
 
-          <Text style={styles.label}>Lugar</Text>
-          <TextInput value={place} onChangeText={setPlace} placeholder="Ej. Auditorio B" style={styles.input} placeholderTextColor="#999" />
+          <Text style={styles.label}>{t("event.place")}</Text>
+          <TextInput value={place} onChangeText={setPlace} placeholder={t("createEvent.placePlaceholder")} style={styles.input} placeholderTextColor="#999" />
 
-          <Text style={styles.label}>Imagen (URL)</Text>
+          <Text style={styles.label}>{t("createEvent.image")}</Text>
           <TextInput value={imageUrl} onChangeText={setImageUrl} placeholder="https://example.com/image.png" style={styles.input} placeholderTextColor="#999" />
 
-          <Text style={styles.label}>Descripción</Text>
+          <Text style={styles.label}>{t("event.description")}</Text>
           <TextInput
             value={description}
             onChangeText={setDescription}
-            placeholder="Descripción corta del evento"
+            placeholder={t("createEvent.descriptionPlaceholder")}
             style={[styles.input, styles.textArea]}
             multiline
             placeholderTextColor="#999"
@@ -170,12 +172,12 @@ export default function CreateEventScreen() {
 
           <View style={styles.actionsRow}>
             <TouchableOpacity style={styles.ghostButton} onPress={() => router.back()}>
-              <Text style={styles.ghostText}>Cancelar</Text>
+              <Text style={styles.ghostText}>{t("common.cancel")}</Text>
             </TouchableOpacity>
 
             <TouchableOpacity style={styles.submitButton} onPress={submit} disabled={submitting}>
               <LinearGradient colors={[lightTheme.colors["primary-purple"], "#8e4bff"]} style={styles.submitGradient}>
-                <Text style={styles.submitText}>{submitting ? "Creando..." : "Crear evento"}</Text>
+                <Text style={styles.submitText}>{submitting ? t("createEvent.creating") : t("events.create")}</Text>
               </LinearGradient>
             </TouchableOpacity>
           </View>

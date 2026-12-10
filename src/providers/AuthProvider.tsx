@@ -1,4 +1,5 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import i18n from "../../i18n";
 import React, { createContext, ReactNode, useEffect, useRef, useState } from "react";
 import api, { setUnauthorizedHandler } from "../../client";
 import { useUser } from "../hooks/useUser";
@@ -90,7 +91,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
           delete api.defaults.headers.common["Authorization"];
           setUser(undefined);
           setIsAuthenticated(false);
-          showAlert("Tu sesión expiró", "Vuelve a iniciar sesión para continuar.");
+          showAlert(i18n.t("auth.session.expiredTitle"), i18n.t("auth.session.expiredBody"));
         }
       } finally {
         checkingSession.current = false;
@@ -154,8 +155,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       console.error("Error registrando:", error);
       // Antes fallaba en silencio (p. ej. correo ya registrado) y el botón parecía no hacer nada
       showAlert(
-        "No se pudo crear la cuenta",
-        "Revisa tus datos. Si el correo ya está registrado, inicia sesión."
+        i18n.t("auth.register.failedTitle"),
+        i18n.t("auth.register.failedBody")
       );
       return false;
     }

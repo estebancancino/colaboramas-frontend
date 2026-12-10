@@ -98,11 +98,11 @@ export default function AdminEventCard({ event, active = true, onToggleActive, o
 
             <View style={styles.buttonsContainer}>
               <TouchableOpacity style={[styles.fullBtn, { backgroundColor: lightTheme.colors["accent-blue"] }]} onPress={onViewDetails}>
-                <Text style={styles.smallBtnText}>Ver detalles</Text>
+                <Text style={styles.smallBtnText}>{t("common.viewDetails")}</Text>
               </TouchableOpacity>
 
               <TouchableOpacity style={[styles.fullBtn, active ? styles.activeBtn : styles.inactiveBtn]} onPress={onToggleActive}>
-                <Text style={styles.smallBtnText}>{active ? "Activo" : "Inactivo"}</Text>
+                <Text style={styles.smallBtnText}>{active ? t("common.active") : t("common.inactive")}</Text>
               </TouchableOpacity>
 
               <TouchableOpacity style={[styles.fullBtn, { backgroundColor: color }]} onPress={() => setTypeModalVisible(true)}>
@@ -118,7 +118,7 @@ export default function AdminEventCard({ event, active = true, onToggleActive, o
       <Modal visible={typeModalVisible} transparent animationType="fade" onRequestClose={() => setTypeModalVisible(false)}>
         <View style={styles.modalOverlay}>
           <View style={styles.modalCard}>
-            <Text style={styles.modalTitle}>Seleccionar tipo</Text>
+            <Text style={styles.modalTitle}>{t("admin.events.selectType")}</Text>
             <ScrollView>
               {[
                 "Congreso",
@@ -141,7 +141,7 @@ export default function AdminEventCard({ event, active = true, onToggleActive, o
               ))}
             </ScrollView>
             <Pressable style={styles.modalClose} onPress={() => setTypeModalVisible(false)}>
-              <Text style={styles.modalCloseText}>Cancelar</Text>
+              <Text style={styles.modalCloseText}>{t("common.cancel")}</Text>
             </Pressable>
           </View>
         </View>

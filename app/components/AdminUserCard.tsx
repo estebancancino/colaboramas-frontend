@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { View, Text, StyleSheet, TouchableOpacity, Image } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { lightTheme } from "../../theme";
@@ -18,6 +19,7 @@ type Props = {
 };
 
 export default function AdminUserCard({ name, title, location, tags = [], imageUrl, onContact, role = "investigador", banned = false, onToggleRole, onToggleBan, onViewDetails, }: Props) {
+  const { t } = useTranslation();
   return (
     <LinearGradient
       colors={[lightTheme.colors["primary-pink"], lightTheme.colors["primary-purple"]]}
@@ -62,11 +64,11 @@ export default function AdminUserCard({ name, title, location, tags = [], imageU
             onPress={onToggleRole}
             accessibilityLabel={`Toggle role for ${name}`}
           >
-            <Text style={styles.adminBtnText}>{role === "comunicador" ? "Comunicador" : "Investigador"}</Text>
+            <Text style={styles.adminBtnText}>{role === "comunicador" ? t("admin.users.communicator") : t("admin.users.academic")}</Text>
           </TouchableOpacity>
 
           <TouchableOpacity style={[styles.adminBtn, styles.detailsBtn]} onPress={onViewDetails} accessibilityLabel={`View details for ${name}`}>
-            <Text style={styles.adminBtnText}>Detalles</Text>
+            <Text style={styles.adminBtnText}>{t("common.details")}</Text>
           </TouchableOpacity>
         </View>
 
@@ -75,7 +77,7 @@ export default function AdminUserCard({ name, title, location, tags = [], imageU
           onPress={onToggleBan}
           accessibilityLabel={`${banned ? "Set active" : "Set inactive"} ${name}`}
         >
-          <Text style={styles.adminBtnText}>{banned ? "Inactivo" : "Activo"}</Text>
+          <Text style={styles.adminBtnText}>{banned ? t("common.inactive") : t("common.active")}</Text>
         </TouchableOpacity>
       </View>
     </LinearGradient>
