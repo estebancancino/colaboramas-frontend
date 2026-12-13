@@ -2,14 +2,14 @@ import React, { useCallback, useState } from "react";
 import { View, Text, ScrollView, TouchableOpacity } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { lightTheme } from "../../../theme";
-import ContactsTab from "../../components/ContactsTab";
+import ContactsTab, { ContactsTabType } from "../../components/ContactsTab";
 import { useTranslation } from "react-i18next";
 import { useFocusEffect } from "expo-router";
 import { useContacts } from "../../../src/hooks/useContact";
 
 export default function ContactsScreen() {
   const { t } = useTranslation();
-  const [tab, setTab] = useState<"recibidas" | "enviadas" | "contestadas">("recibidas");
+  const [tab, setTab] = useState<ContactsTabType>("aceptadas");
   const { reloadMessages } = useContacts();
 
   // Recarga al entrar: si no, se ven solicitudes/estados de cuando se inició sesión
@@ -36,14 +36,14 @@ export default function ContactsScreen() {
         colors={[lightTheme.colors["primary-purple"], lightTheme.colors["primary-pink"]]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 0 }}
-        className="flex-row w-[90%] rounded-md justify-between mb-5 overflow-hidden"
+        style={{ flexDirection: "row", width: "90%", borderRadius: 6, justifyContent: "space-between", marginBottom: 20, overflow: "hidden" }}
       >
         <View
           className="absolute inset-0 opacity-[0.01]"
           style={{ backgroundColor: lightTheme.colors["primary-purple"] }}
         />
 
-        {(["recibidas", "enviadas", "contestadas"] as const).map((tKey) => {
+        {(["aceptadas", "recibidas", "enviadas"] as const).map((tKey) => {
           const active = tab === tKey;
 
           return (

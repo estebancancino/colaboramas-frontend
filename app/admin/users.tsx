@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { View, Text, FlatList, Alert, StyleSheet, Platform, ScrollView, Pressable } from "react-native";
 import { useRouter } from "expo-router";
 import { lightTheme } from "../../theme";
@@ -9,6 +10,7 @@ import api from "../../client";
 type User = { id: string; name: string; email: string; country: string; role: string; banned?: boolean; imageUrl?: string };
 
 export default function AdminUsers() {
+  const { t } = useTranslation();
   const router = useRouter();
   const [q, setQ] = useState("");
   const [users, setUsers] = useState<User[]>([]);
@@ -88,7 +90,7 @@ export default function AdminUsers() {
       }
     } catch (error) {
       console.error("Error toggling ban:", error);
-      Alert.alert("Error", "No se pudo actualizar el estado del usuario");
+      Alert.alert(t("common.error"), t("admin.users.statusError"));
     }
   };
 
@@ -115,8 +117,8 @@ export default function AdminUsers() {
 
   return (
     <View style={containerStyle}>
-      <Text style={styles.title}>Usuarios</Text>
-      <SearchBar value={q} onChangeText={setQ} placeholder="Buscar por nombre, email o país" />
+      <Text style={styles.title}>{t("admin.nav.users")}</Text>
+      <SearchBar value={q} onChangeText={setQ} placeholder={t("admin.users.searchPlaceholder")} />
 
       {/* Filters (roles + status) grouped so spacing between groups is easy to control */}
       <View style={styles.filtersWrapper}>
@@ -127,26 +129,26 @@ export default function AdminUsers() {
           contentContainerStyle={{ paddingHorizontal: 8, alignItems: 'center' }}
         >
           <Pressable style={[styles.filterChip, selectedRole === 'all' && styles.filterChipActive]} onPress={() => setSelectedRole('all')}>
-            <Text style={[styles.filterChipText, selectedRole === 'all' && styles.filterChipTextActive]}>Todos</Text>
+            <Text style={[styles.filterChipText, selectedRole === 'all' && styles.filterChipTextActive]}>{t("common.all")}</Text>
           </Pressable>
           <Pressable style={[styles.filterChip, selectedRole === 'investigador' && styles.filterChipActive]} onPress={() => setSelectedRole('investigador')}>
-            <Text style={[styles.filterChipText, selectedRole === 'investigador' && styles.filterChipTextActive]}>Investigador</Text>
+            <Text style={[styles.filterChipText, selectedRole === 'investigador' && styles.filterChipTextActive]}>{t("admin.users.academic")}</Text>
           </Pressable>
           <Pressable style={[styles.filterChip, selectedRole === 'comunicador' && styles.filterChipActive]} onPress={() => setSelectedRole('comunicador')}>
-            <Text style={[styles.filterChipText, selectedRole === 'comunicador' && styles.filterChipTextActive]}>Comunicador</Text>
+            <Text style={[styles.filterChipText, selectedRole === 'comunicador' && styles.filterChipTextActive]}>{t("admin.users.communicator")}</Text>
           </Pressable>
         </ScrollView>
 
         {/* Status filter buttons */}
         <View style={styles.statusRow}>
           <Pressable style={[styles.statusBtn, statusFilter === 'all' && styles.statusBtnActive]} onPress={() => setStatusFilter('all')}>
-            <Text style={[styles.statusBtnText, statusFilter === 'all' && styles.statusBtnTextActive]}>Todos</Text>
+            <Text style={[styles.statusBtnText, statusFilter === 'all' && styles.statusBtnTextActive]}>{t("common.all")}</Text>
           </Pressable>
           <Pressable style={[styles.statusBtn, statusFilter === 'active' && styles.statusBtnActive]} onPress={() => setStatusFilter('active')}>
-            <Text style={[styles.statusBtnText, statusFilter === 'active' && styles.statusBtnTextActive]}>Activos</Text>
+            <Text style={[styles.statusBtnText, statusFilter === 'active' && styles.statusBtnTextActive]}>{t("common.activePlural")}</Text>
           </Pressable>
           <Pressable style={[styles.statusBtn, statusFilter === 'inactive' && styles.statusBtnActive]} onPress={() => setStatusFilter('inactive')}>
-            <Text style={[styles.statusBtnText, statusFilter === 'inactive' && styles.statusBtnTextActive]}>Inactivos</Text>
+            <Text style={[styles.statusBtnText, statusFilter === 'inactive' && styles.statusBtnTextActive]}>{t("common.inactivePlural")}</Text>
           </Pressable>
         </View>
       </View>
@@ -172,7 +174,7 @@ export default function AdminUsers() {
                     await fetchUsers();
                   } catch (error) {
                     console.error("Error changing role:", error);
-                    Alert.alert("Error", "No se pudo cambiar el rol");
+                    Alert.alert(t("common.error"), t("admin.users.roleError"));
                   }
                 }}
                 onToggleBan={() => onBanToggle(item)}
@@ -211,7 +213,7 @@ export default function AdminUsers() {
                     await fetchUsers();
                   } catch (error) {
                     console.error("Error changing role:", error);
-                    Alert.alert("Error", "No se pudo cambiar el rol");
+                    Alert.alert(t("common.error"), t("admin.users.roleError"));
                   }
                 }}
                 onToggleBan={() => onBanToggle(item)}

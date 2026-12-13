@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator, Platform } from "react-native";
 import { useRouter } from "expo-router";
 import SearchBar from "../../components/SearchBar";
@@ -9,6 +10,7 @@ import api from "../../../client";
 // Eventbrite integration removed
 
 export default function EventsScreen() {
+  const { t } = useTranslation();
   const router = useRouter();
   const [events, setEvents] = useState<EventItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -51,7 +53,7 @@ export default function EventsScreen() {
         setEvents(mapped);
       } catch (err: any) {
         console.error("Error fetching events:", err);
-        setError(err?.message ? String(err.message) : "Error cargando eventos");
+        setError(t("event.loadError"));
       } finally {
         setLoading(false);
       }
@@ -70,7 +72,7 @@ export default function EventsScreen() {
     }
 
     if (events.length === 0) {
-      return <Text style={styles.errorText}>No se encontraron eventos.</Text>;
+      return <Text style={styles.errorText}>{t("events.empty")}</Text>;
     }
 
     // derive types from loaded events
@@ -93,11 +95,11 @@ export default function EventsScreen() {
         {/* Type filters (horizontal chips) */}
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 8, marginBottom: 8 }}>
           <TouchableOpacity style={[styles.filterChip, selectedType === '' && styles.filterChipActive]} onPress={() => setSelectedType('')}>
-            <Text style={[styles.filterChipText, selectedType === '' && styles.filterChipTextActive]}>Todos</Text>
+            <Text style={[styles.filterChipText, selectedType === '' && styles.filterChipTextActive]}>{t("common.all")}</Text>
           </TouchableOpacity>
-          {types.map((t) => (
-            <TouchableOpacity key={t} style={[styles.filterChip, selectedType === t && styles.filterChipActive]} onPress={() => setSelectedType(t)}>
-              <Text style={[styles.filterChipText, selectedType === t && styles.filterChipTextActive]}>{t}</Text>
+          {types.map((ty) => (
+            <TouchableOpacity key={ty} style={[styles.filterChip, selectedType === ty && styles.filterChipActive]} onPress={() => setSelectedType(ty)}>
+              <Text style={[styles.filterChipText, selectedType === ty && styles.filterChipTextActive]}>{t(`event.types.${ty}`, { defaultValue: ty })}</Text>
             </TouchableOpacity>
           ))}
         </ScrollView>
@@ -119,10 +121,10 @@ export default function EventsScreen() {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.title}>Events</Text>
-        <Text style={styles.subtitle}>Find events and contests</Text>
+        <Text style={styles.title}>{t("events.title")}</Text>
+        <Text style={styles.subtitle}>{t("events.subtitle")}</Text>
         <SearchBar
-          placeholder="Buscar por título o descripción"
+          placeholder={t("events.searchPlaceholder")}
           onChangeText={setQ}
           value={q}
           onApplyFilters={() => {}}
@@ -141,7 +143,7 @@ export default function EventsScreen() {
         style={styles.fab}
         activeOpacity={0.8}
         onPress={() => router.push("/academico/create-event")}
-        accessibilityLabel="Crear evento"
+        accessibilityLabel={t("events.create")}
       >
         <Text style={styles.fabIcon}>+</Text>
       </TouchableOpacity>

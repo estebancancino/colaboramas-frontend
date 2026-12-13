@@ -13,7 +13,7 @@ export const ContactsProvider = ({ children }) => {
 
   const [sentMessages, setSentMessages] = useState<any[]>([]);
   const [receivedMessages, setReceivedMessages] = useState<any[]>([]);
-  const [repliedMessages, setRepliedMessages] = useState<any[]>([]);
+  const [acceptedMessages, setAcceptedMessages] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notifications, setNotifications] = useState<any[]>([]);
@@ -33,11 +33,17 @@ export const ContactsProvider = ({ children }) => {
       const sent = sentRes.data;
       const received = recRes.data;
 
-      setSentMessages(sent.filter((m) => m.status === "pending"));
-      setReceivedMessages(received.filter((m) => m.status === "pending"));
-      setRepliedMessages([
-        ...received.filter((m) => m.status !== "pending"),
-        ...sent.filter((m) => m.status !== "pending"),
+      // Aceptadas: contactos ya establecidos, en cualquier sentido.
+      // Recibidas/Enviadas: primero las pendientes y después las rechazadas.
+      const byStatus = (list: any[]) => [
+        ...list.filter((m) => m.status === "pending"),
+        ...list.filter((m) => m.status === "rejected"),
+      ];
+      setSentMessages(byStatus(sent));
+      setReceivedMessages(byStatus(received));
+      setAcceptedMessages([
+        ...received.filter((m) => m.status === "accepted"),
+        ...sent.filter((m) => m.status === "accepted"),
       ]);
     } catch (err: any) {
       setError(
@@ -59,7 +65,7 @@ export const ContactsProvider = ({ children }) => {
     } else {
       setSentMessages([]);
       setReceivedMessages([]);
-      setRepliedMessages([]);
+      setAcceptedMessages([]);
     }
   }, [isAuthenticated, userId]);
 
@@ -67,12 +73,12 @@ export const ContactsProvider = ({ children }) => {
   // se ocultan de las recomendaciones para no ofrecer "Contactar" de nuevo.
   const contactedUserIds = useMemo(() => {
     const ids = new Set<number>();
-    for (const m of [...sentMessages, ...receivedMessages, ...repliedMessages]) {
+    for (const m of [...sentMessages, ...receivedMessages, ...acceptedMessages]) {
       if (m.fromUserId != null && m.fromUserId !== userId) ids.add(Number(m.fromUserId));
       if (m.toUserId != null && m.toUserId !== userId) ids.add(Number(m.toUserId));
     }
     return ids;
-  }, [sentMessages, receivedMessages, repliedMessages, userId]);
+  }, [sentMessages, receivedMessages, acceptedMessages, userId]);
 
   // Los errores se propagan para que la pantalla muestre el motivo (409 duplicado, 429 límite...)
   const sendMessage = async (payload: { toUserId: number; subject: string; message: string }) => {
@@ -104,7 +110,7 @@ export const ContactsProvider = ({ children }) => {
       value={{
         sentMessages,
         receivedMessages,
-        repliedMessages,
+        acceptedMessages,
         contactedUserIds,
         notifications,
         setNotifications,

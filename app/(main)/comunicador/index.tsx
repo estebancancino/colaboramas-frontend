@@ -36,9 +36,9 @@ export default function HomeLimitedScreen() {
         </Text>
 
         {loading ? (
-          <Text>Cargando usuarios...</Text>
+          <Text>{t("common.loadingUsers")}</Text>
         ) : error ? (
-          <Text style={{ color: "red" }}>Error: {error}</Text>
+          <Text style={{ color: "red" }}>{t("common.errorWithMessage", { message: error })}</Text>
         ) : (
           users.slice(0, loadCount).map((user, index) => (
             <UserCard
@@ -70,7 +70,7 @@ export default function HomeLimitedScreen() {
             }}
             onPress={handleLoadMore}
           >
-            Cargar más
+            {t("common.loadMore")}
           </Text>
         )}
       </ScrollView>

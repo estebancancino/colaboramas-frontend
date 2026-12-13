@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { View, Text, TouchableOpacity, TextInput, Alert, StyleSheet, ScrollView, Image, Modal, Pressable, ScrollView as RNScrollView } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import api from "../../../client";
@@ -7,6 +8,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { ASSIGNABLE_ROLES, getPrimaryRole } from "../../../src/utils/roles";
 
 export default function AdminUserDetail() {
+  const { t } = useTranslation();
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const [user, setUser] = useState<any>(null);
@@ -31,12 +33,12 @@ export default function AdminUserDetail() {
   const saveRole = async () => {
     try {
       await api.patch(`/admin/changeUserRole/${id}`, { role: roleEdit });
-      Alert.alert("OK", "Rol actualizado");
+      Alert.alert(t("common.success"), t("admin.user.roleUpdated"));
       // refresh
       const res = await api.get(`/admin/users/${id}`);
       setUser(res.data);
     } catch (e) {
-      Alert.alert("Error", "No se pudo actualizar el rol");
+      Alert.alert(t("common.error"), t("admin.user.roleUpdateError"));
     }
   };
 
@@ -49,9 +51,9 @@ export default function AdminUserDetail() {
       }
       const res = await api.get(`/admin/users/${id}`);
       setUser(res.data);
-      Alert.alert('Éxito', 'Estado actualizado correctamente');
+      Alert.alert(t("common.success"), t("admin.user.statusUpdated"));
     } catch (e) {
-      Alert.alert("Error", "No se pudo actualizar el estado");
+      Alert.alert(t("common.error"), t("admin.user.statusUpdateError"));
     }
   };
 
@@ -61,13 +63,13 @@ export default function AdminUserDetail() {
       await api.patch(`/admin/changeUserRole/${id}`, { role: newRole });
       const res = await api.get(`/admin/users/${id}`);
       setUser(res.data);
-      Alert.alert('Éxito', 'Rol actualizado correctamente');
+      Alert.alert(t("common.success"), t("admin.user.roleUpdated"));
     } catch (e) {
-      Alert.alert('Error', 'No se pudo actualizar el rol');
+      Alert.alert(t("common.error"), t("admin.user.roleUpdateError"));
     }
   };
 
-  if (!user) return <Text style={{ padding: 16 }}>Cargando...</Text>;
+  if (!user) return <Text style={{ padding: 16 }}>{t("common.loading")}</Text>;
 
   // header color
   const headerColor = lightTheme.colors["primary-purple"];
@@ -85,54 +87,54 @@ export default function AdminUserDetail() {
             <Image source={{ uri: user.imageUrl }} style={styles.cardImage} resizeMode="cover" />
           ) : (
             <View style={styles.cardImagePlaceholder}>
-              <Text style={styles.cardImagePlaceholderText}>Foto</Text>
+              <Text style={styles.cardImagePlaceholderText}>{t("common.photo")}</Text>
             </View>
           )}
         </View>
 
         <View style={styles.rowBetween}>
-          <Text style={styles.label}>Email</Text>
+          <Text style={styles.label}>{t("admin.user.email")}</Text>
           <Text style={styles.value}>{user.email}</Text>
         </View>
 
         <View style={styles.rowBetween}>
-          <Text style={styles.label}>Rol</Text>
+          <Text style={styles.label}>{t("admin.user.role")}</Text>
           <Text style={styles.value}>{getPrimaryRole(user.roles)}</Text>
         </View>
 
         <View style={styles.rowBetween}>
-          <Text style={styles.label}>País</Text>
+          <Text style={styles.label}>{t("profile.fields.pais")}</Text>
           <Text style={styles.value}>{user.pais}</Text>
         </View>
 
         <View style={styles.rowBetween}>
-          <Text style={styles.label}>Ciudad</Text>
+          <Text style={styles.label}>{t("profile.fields.ciudad")}</Text>
           <Text style={styles.value}>{user.ciudad}</Text>
         </View>
 
-        <Text style={styles.label}>Motivaciones</Text>
+        <Text style={styles.label}>{t("profile.fields.motivaciones")}</Text>
         <Text style={styles.description}>{user.motivaciones}</Text>
 
-        <Text style={styles.label}>Actividades personales</Text>
+        <Text style={styles.label}>{t("completeProfile.activities")}</Text>
         <Text style={styles.description}>{user.actividadesPersonales}</Text>
 
-        <Text style={styles.label}>Proyectos recientes</Text>
+        <Text style={styles.label}>{t("completeProfile.projects")}</Text>
         <Text style={styles.description}>{user.proyectosRecientes}</Text>
 
         <View style={styles.actionsRowSingle}>
           <TouchableOpacity style={[styles.actionBtn, user?.isEnabled ? styles.activeBtn : styles.inactiveBtn]} onPress={toggleBan}>
-            <Text style={[styles.actionText, styles.primaryText]}>{user?.isEnabled ? "Activo" : "Inactivo"}</Text>
+            <Text style={[styles.actionText, styles.primaryText]}>{user?.isEnabled ? t("common.active") : t("common.inactive")}</Text>
           </TouchableOpacity>
 
           <TouchableOpacity style={[styles.actionBtn, { backgroundColor: headerColor }]} onPress={() => setRoleModalVisible(true)}>
-            <Text style={[styles.actionText, styles.primaryText]}>Editar rol</Text>
+            <Text style={[styles.actionText, styles.primaryText]}>{t("admin.user.editRole")}</Text>
           </TouchableOpacity>
         </View>
 
         <Modal visible={roleModalVisible} transparent animationType="fade" onRequestClose={() => setRoleModalVisible(false)}>
           <View style={styles.modalOverlay}>
             <View style={styles.modalCard}>
-              <Text style={styles.modalTitle}>Seleccionar rol</Text>
+              <Text style={styles.modalTitle}>{t("admin.user.selectRole")}</Text>
               <RNScrollView>
                 {/* Solo los roles que existen en el backend (RoleEnum) */}
                 {ASSIGNABLE_ROLES.map((r) => (
@@ -142,7 +144,7 @@ export default function AdminUserDetail() {
                 ))}
               </RNScrollView>
               <Pressable style={styles.modalClose} onPress={() => setRoleModalVisible(false)}>
-                <Text style={styles.modalCloseText}>Cancelar</Text>
+                <Text style={styles.modalCloseText}>{t("common.cancel")}</Text>
               </Pressable>
             </View>
           </View>

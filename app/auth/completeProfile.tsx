@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import {
   View,
   Text,
@@ -16,6 +17,7 @@ import AuthLayout from "../layouts/authLayout";
 import { Monicon } from "@monicon/native";
 
 export default function ProfileEditView() {
+  const { t } = useTranslation();
 
   const {
     formData,
@@ -34,7 +36,7 @@ export default function ProfileEditView() {
   } = useProfileEdit();
 
   return (
-    <AuthLayout title="Completa tu perfil" card cardGradient showLogo={false}>
+    <AuthLayout title={t("completeProfile.title")} card cardGradient showLogo={false}>
    
       <View className={Platform.OS === "web" ? "pb-4" : ""}>
         {/* FOTO */}
@@ -49,15 +51,15 @@ export default function ProfileEditView() {
                 className="w-full h-full"
               />
             ) : (
-              <Text className="text-white text-center">Subir imagen</Text>
+              <Text className="text-white text-center">{t("completeProfile.uploadImage")}</Text>
             )}
           </TouchableOpacity>
-          <Text className="text-white mt-2 underline">Cambiar foto</Text>
+          <Text className="text-white mt-2 underline">{t("completeProfile.changePhoto")}</Text>
         </View>
 
         {/* PAIS */}
         <Select
-          label="País"
+          label={t("profile.fields.pais")}
           options={countries.map((country) => country.value)}
           value={formData.pais}
           onSelect={(val) => {
@@ -67,7 +69,7 @@ export default function ProfileEditView() {
 
         {/* CIUDAD */}
         <Select
-          label="Ciudad"
+          label={t("profile.fields.ciudad")}
           options={filteredCities}
           value={formData.ciudad}
           onSelect={(val) => handleChange("ciudad", val)}
@@ -75,7 +77,7 @@ export default function ProfileEditView() {
 
         {/* CAMPOS DE INVESTIGACIÓN */}
         <MultiSelectDropdown
-          label="Campos de Investigación"
+          label={t("completeProfile.researchFields")}
           options={researchFieldsList}
           selected={formData.camposInvestigacion}
           setSelected={(values) => handleChange("camposInvestigacion", values)}
@@ -83,7 +85,7 @@ export default function ProfileEditView() {
 
         {/* LÍNEAS DE INTERÉS */}
         <MultiSelectDropdown
-          label="Líneas de Interés"
+          label={t("completeProfile.interestLines")}
           options={interestsList}
           selected={formData.lineasInteres}
           setSelected={(values) => handleChange("lineasInteres", values)}
@@ -91,12 +93,12 @@ export default function ProfileEditView() {
 
         {/* EDUCACIÓN - HISTORIAL */}
         <View className="mb-4">
-          <Text className="text-white mb-2 font-semibold">Historial Educativo</Text>
+          <Text className="text-white mb-2 font-semibold">{t("completeProfile.education")}</Text>
           {formData.historialEducativo.map((edu, index) => (
             <View key={index} className="mb-3 p-3 bg-white/10 rounded-lg">
               <TextInput
                 className="bg-white rounded-lg px-3 py-2 text-gray-800 mb-2"
-                placeholder="Institución"
+                placeholder={t("completeProfile.institution")}
                 placeholderTextColor="#aaa"
                 value={edu.institucion}
                 onChangeText={(text) =>
@@ -105,7 +107,7 @@ export default function ProfileEditView() {
               />
               <TextInput
                 className="bg-white rounded-lg px-3 py-2 text-gray-800 mb-2"
-                placeholder="Título / Grado"
+                placeholder={t("completeProfile.degree")}
                 placeholderTextColor="#aaa"
                 value={edu.titulo}
                 onChangeText={(text) => updateEducationEntry(index, "titulo", text)}
@@ -116,7 +118,7 @@ export default function ProfileEditView() {
                   onPress={() => removeEducationEntry(index)}
                 >
                   <Monicon name="mdi:trash-can" size={18} color="#ff6b6b" />
-                  <Text className="text-red-400 ml-1">Eliminar</Text>
+                  <Text className="text-red-400 ml-1">{t("completeProfile.remove")}</Text>
                 </TouchableOpacity>
               )}
             </View>
@@ -126,16 +128,16 @@ export default function ProfileEditView() {
             onPress={addEducationEntry}
           >
             <Monicon name="mdi:plus" size={18} color="white" />
-            <Text className="text-white ml-1">Agregar Educación</Text>
+            <Text className="text-white ml-1">{t("completeProfile.addEducation")}</Text>
           </TouchableOpacity>
         </View>
 
         {/* MOTIVACIONES */}
         <View className="mb-4">
-          <Text className="text-white mb-1">Motivaciones</Text>
+          <Text className="text-white mb-1">{t("profile.fields.motivaciones")}</Text>
           <TextInput
             className="bg-white rounded-lg px-3 py-2 text-gray-800"
-            placeholder="¿Qué te motiva?"
+            placeholder={t("completeProfile.motivationsPlaceholder")}
             placeholderTextColor="#aaa"
             value={formData.motivaciones}
             onChangeText={(text) => handleChange("motivaciones", text)}
@@ -146,10 +148,10 @@ export default function ProfileEditView() {
 
         {/* ACTIVIDADES PERSONALES */}
         <View className="mb-4">
-          <Text className="text-white mb-1">Actividades Personales</Text>
+          <Text className="text-white mb-1">{t("completeProfile.activities")}</Text>
           <TextInput
             className="bg-white rounded-lg px-3 py-2 text-gray-800"
-            placeholder="¿Qué te gusta hacer?"
+            placeholder={t("completeProfile.activitiesPlaceholder")}
             placeholderTextColor="#aaa"
             value={formData.actividadesPersonales}
             onChangeText={(text) => handleChange("actividadesPersonales", text)}
@@ -160,10 +162,10 @@ export default function ProfileEditView() {
 
         {/* PROYECTOS RECIENTES */}
         <View className="mb-4">
-          <Text className="text-white mb-1">Proyectos Recientes</Text>
+          <Text className="text-white mb-1">{t("completeProfile.projects")}</Text>
           <TextInput
             className="bg-white rounded-lg px-3 py-2 text-gray-800"
-            placeholder="Menciona algunos proyectos"
+            placeholder={t("completeProfile.projectsPlaceholder")}
             placeholderTextColor="#aaa"
             value={formData.proyectosRecientes}
             onChangeText={(text) => handleChange("proyectosRecientes", text)}
@@ -179,8 +181,8 @@ export default function ProfileEditView() {
             onValueChange={(val) => handleChange("aceptaTerminos", val)}
           />
           <Text className="text-white ml-3">
-            He leído y acepto los{" "}
-            <Text className="text-pink-300 underline">términos y condiciones</Text>
+            {t("completeProfile.acceptTerms")}{" "}
+            <Text className="text-pink-300 underline">{t("completeProfile.terms")}</Text>
           </Text>
         </View>
       </View>
@@ -193,12 +195,12 @@ export default function ProfileEditView() {
         onPress={handleSubmit}
       >
         <Text className="text-purple-700 font-bold">
-          {submitting ? "Guardando..." : "Guardar perfil"}
+          {submitting ? t("completeProfile.saving") : t("completeProfile.save")}
         </Text>
       </TouchableOpacity>
 
       <TouchableOpacity disabled={submitting} onPress={skipProfile}>
-        <Text className="text-white text-center mt-3 underline">Omitir por ahora</Text>
+        <Text className="text-white text-center mt-3 underline">{t("completeProfile.skip")}</Text>
       </TouchableOpacity>
     </AuthLayout>
   );

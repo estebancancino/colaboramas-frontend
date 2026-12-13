@@ -58,7 +58,7 @@ export default function HomeScreen() {
         setEvents(mapped);
       } catch (err: any) {
         console.error("Error fetching events for home:", err);
-        setEventsError(err?.message ? String(err.message) : "Error cargando eventos");
+        setEventsError(t("event.loadError"));
       } finally {
         setEventsLoading(false);
       }
@@ -82,9 +82,9 @@ export default function HomeScreen() {
         </Text>
 
         {loading ? (
-          <Text>Cargando usuarios...</Text>
+          <Text>{t("common.loadingUsers")}</Text>
         ) : error ? (
-          <Text style={{ color: "red" }}>Error: {error}</Text>
+          <Text style={{ color: "red" }}>{t("common.errorWithMessage", { message: error })}</Text>
         ) : (
           users.slice(0, 2).map((user) => (
             <UserCard
