@@ -1,4 +1,5 @@
 import React, { useRef, useState } from "react";
+import Avatar from "./Avatar";
 import { View, Text, TouchableOpacity, Image, Animated } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { useTranslation } from "react-i18next";
@@ -59,17 +60,17 @@ export default function UserCard({
           ]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
-          className="p-4"
+          style={{ padding: 16 }}
         >
           <View className="flex-row items-center mb-2">
-            {imageUrl ? (
-              <Image
-                source={{ uri: imageUrl }}
-                className="w-16 h-16 rounded-full border-2 border-white mr-3"
-              />
-            ) : (
-              <View className="w-16 h-16 rounded-full border-2 border-white mr-3 bg-white/20" />
-            )}
+            <Avatar
+              uri={imageUrl}
+              name={name}
+              size={64}
+              borderWidth={2}
+              backgroundColor="rgba(255,255,255,0.25)"
+              style={{ marginRight: 12 }}
+            />
             <View className="flex-1">
               <Text className="text-lg font-semibold text-white">{name}</Text>
               <Text className="text-sm text-white mt-0.5">{title}</Text>
