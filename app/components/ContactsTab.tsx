@@ -1,17 +1,20 @@
 import React, { useState } from "react";
-import { View, Text, TouchableOpacity, Image } from "react-native";
+import { View, Text, TouchableOpacity } from "react-native";
+import Avatar from "./Avatar";
 import { LinearGradient } from "expo-linear-gradient";
 import { lightTheme } from "../../theme";
 import { useContacts } from "../../src/hooks/useContact";
 import { useUser } from "../../src/hooks/useUser";
 import { useTranslation } from "react-i18next";
 import { confirmAction, showAlert } from "../../src/utils/alerts";
+import { openEmailChooser } from "../../modules/email-chooser";
+
+export type ContactsTabType = "aceptadas" | "recibidas" | "enviadas";
 
 interface Props {
-  type: "recibidas" | "enviadas" | "contestadas";
+  type: ContactsTabType;
 }
 
-const DEFAULT_AVATAR = "https://i.ibb.co/Y3N0wbh/default-avatar.png";
 const ACCEPT_COLOR = "#82A50B";
 const REJECT_COLOR = "#E91E63";
 
@@ -21,7 +24,7 @@ export default function ContactsTab({ type }: Props) {
   const {
     receivedMessages,
     sentMessages,
-    repliedMessages,
+    acceptedMessages,
     respondToMessage,
     reportUser,
   } = useContacts();
@@ -29,19 +32,40 @@ export default function ContactsTab({ type }: Props) {
   const [busyId, setBusyId] = useState<string | null>(null);
 
   const data =
-    type === "recibidas"
+    type === "aceptadas"
+      ? acceptedMessages
+      : type === "recibidas"
       ? receivedMessages
-      : type === "enviadas"
-      ? sentMessages
-      : repliedMessages;
+      : sentMessages;
 
   if (data.length === 0) {
     return (
       <Text className="text-center mt-5" style={{ color: "#666" }}>
-        {t("contacts.empty", { type: t(`contacts.tabs.${type}`) })}
+        {t(`contacts.empty.${type}`)}
       </Text>
     );
   }
+
+  // Avisa con qué correo escribir (el registrado, para que la otra persona lo reconozca)
+  // y abre la lista de apps de correo con destinatario y asunto prellenados
+  const writeEmail = (email: string, name: string, subject?: string) => {
+    confirmAction(
+      t("contacts.emailNotice.title", { name }),
+      t("contacts.emailNotice.body", { name, myEmail: me?.email ?? "" }),
+      t("contacts.emailNotice.open"),
+      t("contacts.confirm.cancel"),
+      async () => {
+        const opened = await openEmailChooser(
+          email,
+          subject ? `Agora: ${subject}` : "Agora",
+          t("contacts.emailNotice.chooserTitle")
+        );
+        if (!opened) {
+          showAlert(t("contacts.actions.communicate"), t("contacts.noEmailApp", { email }));
+        }
+      }
+    );
+  };
 
   const respond = (c: any, name: string, accepted: boolean) => {
     const run = async () => {
@@ -82,20 +106,15 @@ export default function ContactsTab({ type }: Props) {
   };
 
   return (
-    <View className="rounded-xl flex-col w-full space-y-2 max-w-[375px] mx-auto">
+    <View className="flex-col w-full max-w-[375px] mx-auto" style={{ gap: 12 }}>
       {data.map((c) => {
-        // La otra persona de la solicitud: en "contestadas" hay recibidas y enviadas mezcladas
+        // La otra persona de la solicitud: en "aceptadas" hay recibidas y enviadas mezcladas
         const iAmSender = me?.id != null && Number(c.fromUserId) === Number(me.id);
-        const user = (type === "recibidas" || (type === "contestadas" && !iAmSender)
+        const user = (type === "recibidas" || (type === "aceptadas" && !iAmSender)
           ? c.fromUser
           : c.toUser) ?? {};
-        const accepted = c.status === "accepted";
+        const pending = c.status === "pending";
         const busy = busyId === c.id;
-
-        // Quien respondió ve "La aceptaste/rechazaste"; quien envió ve "Aceptada/Rechazada"
-        const statusLabel = iAmSender
-          ? t(accepted ? "contacts.status.accepted" : "contacts.status.rejected")
-          : t(accepted ? "contacts.status.youAccepted" : "contacts.status.youRejected");
 
         return (
           <LinearGradient
@@ -103,8 +122,12 @@ export default function ContactsTab({ type }: Props) {
             colors={[lightTheme.colors["primary-pink"], lightTheme.colors["primary-purple"]]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
-            className="rounded-lg p-1"
+            // Esquinas y relleno con style: en Android el degradado ignora className
             style={{
+              borderRadius: 12,
+              overflow: "hidden",
+              padding: 4,
+              elevation: 2,
               shadowColor: "#000",
               shadowOpacity: 0.1,
               shadowRadius: 4,
@@ -113,10 +136,13 @@ export default function ContactsTab({ type }: Props) {
           >
             <View className="rounded-lg p-4 bg-transparent space-y-2">
               {/* USER HEADER */}
-              <View className="flex-row items-center space-x-3">
-                <Image
-                  source={{ uri: user.imageUrl || DEFAULT_AVATAR }}
-                  className="w-10 h-10 rounded-full"
+              <View className="flex-row items-center" style={{ gap: 12 }}>
+                <Avatar
+                  uri={user.imageUrl}
+                  name={user.username}
+                  size={44}
+                  borderWidth={2}
+                  backgroundColor="rgba(255,255,255,0.25)"
                 />
                 <View className="flex-1">
                   <Text className="text-white font-bold text-base">{user.username}</Text>
@@ -130,8 +156,24 @@ export default function ContactsTab({ type }: Props) {
               ) : null}
               <Text className="text-white">{c.message}</Text>
 
-              {/* RECIBIDAS: Reportar a la izquierda (separado), Rechazar/Aceptar a la derecha */}
-              {type === "recibidas" && (
+              {/* ACEPTADAS: escribirle un correo a la otra persona */}
+              {type === "aceptadas" && user.email ? (
+                <View className="items-end mt-2">
+                  <TouchableOpacity
+                    className="rounded-md px-3 py-1"
+                    style={{ backgroundColor: ACCEPT_COLOR, borderWidth: 1, borderColor: "#fff" }}
+                    onPress={() => writeEmail(user.email, user.username, c.subject)}
+                    accessibilityRole="button"
+                  >
+                    <Text className="text-white font-semibold">
+                      {t("contacts.actions.communicate")}
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+              ) : null}
+
+              {/* RECIBIDAS pendientes: Reportar a la izquierda (separado), Rechazar/Aceptar a la derecha */}
+              {type === "recibidas" && pending && (
                 <View
                   className="flex-row items-center justify-between mt-2"
                   style={{ opacity: busy ? 0.6 : 1 }}
@@ -173,28 +215,22 @@ export default function ContactsTab({ type }: Props) {
                 </View>
               )}
 
-              {/* ENVIADAS */}
-              {type === "enviadas" && (
+              {/* ENVIADAS pendientes y rechazadas, RECIBIDAS que rechazaste */}
+              {(type === "enviadas" || (type === "recibidas" && !pending)) && (
                 <View className="items-end">
                   <View
                     className="rounded-md px-3 py-1"
-                    style={{ backgroundColor: lightTheme.colors["orange"] }}
+                    style={{ backgroundColor: pending ? lightTheme.colors["orange"] : REJECT_COLOR }}
                   >
                     <Text className="text-white font-semibold">
-                      {t("contacts.status.pending")}
+                      {t(
+                        pending
+                          ? "contacts.status.pending"
+                          : type === "enviadas"
+                          ? "contacts.status.rejected"
+                          : "contacts.status.youRejected"
+                      )}
                     </Text>
-                  </View>
-                </View>
-              )}
-
-              {/* CONTESTADAS: el backend usa "accepted" / "rejected" */}
-              {type === "contestadas" && (
-                <View className="items-end">
-                  <View
-                    className="rounded-md px-3 py-1"
-                    style={{ backgroundColor: accepted ? ACCEPT_COLOR : REJECT_COLOR }}
-                  >
-                    <Text className="text-white font-semibold">{statusLabel}</Text>
                   </View>
                 </View>
               )}
