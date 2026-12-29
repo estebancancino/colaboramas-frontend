@@ -1,6 +1,6 @@
 import api from "../../client";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useUser } from "../hooks/useUser";
+import { useUser } from "./useUser";
 import { buildImageFormData } from "../utils/imageUpload";
 
 const AUTHUSER = "auth_user";
@@ -35,7 +35,7 @@ const uploadProfileImage = async (userId: number, imageUri: string) => {
       const userResponse = await api.get("/auth/me");
       const updatedUser = userResponse.data;
 
-      setUser(updatedUser);
+      await setUser(updatedUser);
       await AsyncStorage.setItem(AUTHUSER, JSON.stringify(updatedUser));
 
       return updatedUser;
