@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { View, Text, FlatList, Pressable, StyleSheet, Alert, Platform, ScrollView } from "react-native";
 import SearchBar from "../components/SearchBar";
 import { lightTheme } from "../../theme";
@@ -7,6 +8,7 @@ import { useRouter } from "expo-router";
 import api from "../../client";
 
 export default function AdminEvents(){
+  const { t } = useTranslation();
   const router = useRouter();
   const [q, setQ] = useState("");
   const [events, setEvents] = useState<any[]>([]);
@@ -97,12 +99,12 @@ export default function AdminEvents(){
       await fetchEvents();
     } catch (e) {
       console.error("Error toggling event ban:", e);
-      Alert.alert("Error", "No se pudo actualizar el estado del evento");
+      Alert.alert(t("common.error"), t("admin.events.statusError"));
     }
   };
 
   const patchEvent = async (id: string) => {
-    Alert.alert('Editar', 'Implementa la edición completa en backend.');
+    Alert.alert(t("admin.events.editTitle"), t("admin.events.editBody"));
   };
 
   const types = Array.from(new Set(events.map((ev) => String(ev.type || '').trim()).filter(Boolean)));
@@ -129,8 +131,8 @@ export default function AdminEvents(){
 
   return (
     <View style={containerStyle}>
-      <Text style={styles.title}>Eventos</Text>
-      <SearchBar value={q} onChangeText={setQ} placeholder="Buscar por título o descripción" />
+      <Text style={styles.title}>{t("admin.nav.events")}</Text>
+      <SearchBar value={q} onChangeText={setQ} placeholder={t("events.searchPlaceholder")} />
 
       {/* Filters (types + status) grouped so spacing between groups is easy to control */}
       <View style={styles.filtersWrapper}>
@@ -141,11 +143,11 @@ export default function AdminEvents(){
           contentContainerStyle={{ paddingHorizontal: 8, alignItems: 'center' }}
         >
           <Pressable style={[styles.filterChip, selectedType === '' && styles.filterChipActive]} onPress={() => setSelectedType('')}>
-            <Text style={[styles.filterChipText, selectedType === '' && styles.filterChipTextActive]}>Todos</Text>
+            <Text style={[styles.filterChipText, selectedType === '' && styles.filterChipTextActive]}>{t("common.all")}</Text>
           </Pressable>
-          {types.map((t) => (
-            <Pressable key={t} style={[styles.filterChip, selectedType === t && styles.filterChipActive]} onPress={() => setSelectedType(t)}>
-              <Text style={[styles.filterChipText, selectedType === t && styles.filterChipTextActive]}>{t}</Text>
+          {types.map((ty) => (
+            <Pressable key={ty} style={[styles.filterChip, selectedType === ty && styles.filterChipActive]} onPress={() => setSelectedType(ty)}>
+              <Text style={[styles.filterChipText, selectedType === ty && styles.filterChipTextActive]}>{t(`event.types.${ty}`, { defaultValue: ty })}</Text>
             </Pressable>
           ))}
         </ScrollView>
@@ -153,13 +155,13 @@ export default function AdminEvents(){
         {/* Status filter buttons */}
         <View style={styles.statusRow}>
           <Pressable style={[styles.statusBtn, statusFilter === 'all' && styles.statusBtnActive]} onPress={() => setStatusFilter('all')}>
-            <Text style={[styles.statusBtnText, statusFilter === 'all' && styles.statusBtnTextActive]}>Todos</Text>
+            <Text style={[styles.statusBtnText, statusFilter === 'all' && styles.statusBtnTextActive]}>{t("common.all")}</Text>
           </Pressable>
           <Pressable style={[styles.statusBtn, statusFilter === 'active' && styles.statusBtnActive]} onPress={() => setStatusFilter('active')}>
-            <Text style={[styles.statusBtnText, statusFilter === 'active' && styles.statusBtnTextActive]}>Activos</Text>
+            <Text style={[styles.statusBtnText, statusFilter === 'active' && styles.statusBtnTextActive]}>{t("common.activePlural")}</Text>
           </Pressable>
           <Pressable style={[styles.statusBtn, statusFilter === 'inactive' && styles.statusBtnActive]} onPress={() => setStatusFilter('inactive')}>
-            <Text style={[styles.statusBtnText, statusFilter === 'inactive' && styles.statusBtnTextActive]}>Inactivos</Text>
+            <Text style={[styles.statusBtnText, statusFilter === 'inactive' && styles.statusBtnTextActive]}>{t("common.inactivePlural")}</Text>
           </Pressable>
         </View>
       </View>
@@ -186,7 +188,7 @@ export default function AdminEvents(){
                   await fetchEvents();
                 } catch (e) {
                   console.error("Error changing event type:", e);
-                  Alert.alert("Error", "No se pudo cambiar el tipo de evento");
+                  Alert.alert(t("common.error"), t("admin.events.typeError"));
                 }
               }}
             />

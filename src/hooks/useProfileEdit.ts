@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import i18n from "../../i18n";
 import { Platform } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useRouter } from "expo-router";
@@ -69,7 +70,7 @@ export const useProfileEdit = () => {
       if (Platform.OS !== "web") {
         const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
         if (status !== "granted") {
-          showAlert("Permiso requerido", "Debes permitir acceso a la galería para elegir una foto.");
+          showAlert(i18n.t("completeProfile.permissionTitle"), i18n.t("completeProfile.permissionBody"));
           return;
         }
       }
@@ -90,7 +91,7 @@ export const useProfileEdit = () => {
       }
     } catch (err) {
       console.warn("expo-image-picker not available:", err);
-      showAlert("Error", "No se pudo abrir el selector de imágenes.");
+      showAlert(i18n.t("common.error"), i18n.t("completeProfile.pickerError"));
     }
   };
 
@@ -98,12 +99,12 @@ export const useProfileEdit = () => {
     if (submittingRef.current) return; // evita enviar dos veces con doble toque
 
     if (!formData.aceptaTerminos) {
-      showAlert("Falta un paso", "Debes aceptar los términos y condiciones.");
+      showAlert(i18n.t("completeProfile.missingStepTitle"), i18n.t("completeProfile.mustAcceptTerms"));
       return;
     }
 
     if (formData.camposInvestigacion.length === 0 && formData.lineasInteres.length === 0) {
-      showAlert("Falta un paso", "Selecciona al menos un campo de investigación o una línea de interés.");
+      showAlert(i18n.t("completeProfile.missingStepTitle"), i18n.t("completeProfile.mustSelectField"));
       return;
     }
 
@@ -151,18 +152,18 @@ export const useProfileEdit = () => {
 
       // Primero el aviso y, al cerrarlo, al inicio (antes se navegaba y el aviso quedaba encima de otra pantalla)
       showAlert(
-        "¡Perfil creado!",
-        "Tu perfil quedó guardado. Ya puedes buscar personas y contactarlas.",
+        i18n.t("completeProfile.createdTitle"),
+        i18n.t("completeProfile.createdBody"),
         () => router.replace(getHomeRoute(updatedUser.roles))
       );
     } catch (err: any) {
       console.error(err);
       const imageFailed = String(err?.config?.url ?? "").includes("/upload-image/");
       showAlert(
-        "No se pudo guardar el perfil",
+        i18n.t("completeProfile.saveErrorTitle"),
         imageFailed
-          ? "No se pudo subir la foto. Prueba con otra imagen o continúa sin foto."
-          : "Revisa tu conexión e inténtalo de nuevo."
+          ? i18n.t("completeProfile.imageError")
+          : i18n.t("completeProfile.connectionError")
       );
     } finally {
       submittingRef.current = false;

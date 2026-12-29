@@ -155,7 +155,7 @@ export default function EventCard({ event, onPress, horizontal = false }: Props)
               <Pressable
                 onPress={() => setModalVisible(false)}
                 style={{ backgroundColor: "rgba(255,255,255,0.18)", paddingHorizontal: 10, paddingVertical: 6, borderRadius: 6 }}
-                accessibilityLabel="Cerrar"
+                accessibilityLabel={t("common.close")}
               >
                 <Text style={{ color: "#FFF", fontWeight: "700", fontSize: 16 }}>X</Text>
               </Pressable>
@@ -168,12 +168,12 @@ export default function EventCard({ event, onPress, horizontal = false }: Props)
               </View>
   
               <View style={{ marginBottom: 10 }}>
-                <Text style={{ fontWeight: "700", marginBottom: 4 }}>{t("event.place") ?? "Lugar"}</Text>
+                <Text style={{ fontWeight: "700", marginBottom: 4 }}>{t("event.place")}</Text>
                 <Text style={{ color: "#333" }}>{event.place}</Text>
               </View>
   
               <View style={{ marginBottom: 10 }}>
-                <Text style={{ fontWeight: "700", marginBottom: 4 }}>{t("event.date") ?? "Fecha"}</Text>
+                <Text style={{ fontWeight: "700", marginBottom: 4 }}>{t("event.date")}</Text>
                 <Text style={{ color: "#333" }}>{formattedDate}{formattedTime ? ` • ${formattedTime}` : ""}</Text>
               </View>
   

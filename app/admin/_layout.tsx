@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { Slot } from "expo-router";
 import { View, Text, StyleSheet, SafeAreaView, ScrollView, Platform } from "react-native";
 import { lightTheme } from "../../theme";
@@ -6,6 +7,7 @@ import AdminNav from "./AdminNav";
 import TopBar from "../components/TopBar";
 
 export default function AdminLayout() {
+  const { t } = useTranslation();
   // Admin layout for authenticated tools. (dev banner removed)
 
   useEffect(() => {
@@ -25,8 +27,8 @@ export default function AdminLayout() {
     <SafeAreaView style={styles.container}>
       <TopBar />
       <View style={styles.header}>
-        <Text style={styles.title}>Panel de administración</Text>
-        <Text style={styles.subtitle}>Herramientas de moderación y métricas</Text>
+        <Text style={styles.title}>{t("admin.panelTitle")}</Text>
+        <Text style={styles.subtitle}>{t("admin.panelSubtitle")}</Text>
         {/* development banner removed */}
       </View>
 

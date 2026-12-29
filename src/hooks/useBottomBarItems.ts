@@ -7,6 +7,8 @@ export function useBottomBarItems() {
   const { user } = useUser();
   const segments = useSegments();
   const currentRoute = segments.join("/");
+  // Ruta sin grupos: "(main)/academico/events" -> "/academico/events"
+  const path = "/" + (segments as string[]).filter((s) => !s.startsWith("(")).join("/");
 
   const allowedRoles = ["ACADEMICO", "COMUNICADOR"];
 
@@ -42,7 +44,7 @@ export function useBottomBarItems() {
     allowedRoles.some((ar) => r.includes(ar))
   );
 
-  if (!hasAccess) return { items: [], currentRoute };
+  if (!hasAccess) return { items: [], currentRoute, isActive: () => false };
 
   const getHomeRoute = () => {
     if (rolesNormalized.some((r) => r.includes("ACADEMICO"))) return "/academico";
@@ -53,7 +55,14 @@ export function useBottomBarItems() {
   const baseItems = [
     { label: t("bottomBar.home"), icon: "mdi:home-outline", route: getHomeRoute() },
     { label: t("bottomBar.search"), icon: "feather:search", route: "/screens/search" },
-    { label: t("bottomBar.events"), icon: "mdi:calendar", route: "/academico/events", roles: ["ACADEMICO"] },
+    {
+      label: t("bottomBar.events"),
+      icon: "mdi:calendar",
+      route: "/academico/events",
+      roles: ["ACADEMICO"],
+      // También el detalle y la creación de un evento
+      alsoActiveOn: ["/academico/event/", "/academico/create-event"],
+    },
     { label: t("bottomBar.contacts"), icon: "fluent:alert-20-regular", route: "/screens/contacts" },
     { label: t("bottomBar.profile"), icon: "mdi:account-circle-outline", route: "/screens/profile" }
   ];
@@ -64,5 +73,11 @@ export function useBottomBarItems() {
     return rolesNormalized.some((r) => allowed.some((a) => r.includes(a)));
   });
 
-  return { items, currentRoute };
+  // Antes se comparaba con "includes" y en /academico/events también se marcaba Inicio (/academico)
+  const isActive = (item: { route: string; alsoActiveOn?: string[] }) =>
+    path === item.route ||
+    (item.route !== getHomeRoute() && path.startsWith(item.route + "/")) ||
+    (item.alsoActiveOn ?? []).some((p) => path.startsWith(p));
+
+  return { items, currentRoute, isActive };
 }

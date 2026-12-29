@@ -1,8 +1,10 @@
 import React, { useContext, useEffect, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import { View, Text, Animated, StyleSheet } from "react-native";
 import { ContactsContext } from "../../src/providers/ContactsProvider";
 
 export default function GlobalNotification() {
+  const { t } = useTranslation();
   const { notifications, setNotifications } = useContext(ContactsContext);
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
@@ -30,7 +32,7 @@ export default function GlobalNotification() {
   return (
     <Animated.View style={[styles.container, { opacity: fadeAnim }]}>
       <Text style={styles.text}>
-        Nuevo mensaje de {msg.fromUser?.username ?? "usuario"}: {msg.message}
+        {t("notification.newMessage", { name: msg.fromUser?.username ?? t("common.someone"), message: msg.message })}
       </Text>
     </Animated.View>
   );

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform } from "react-native";
 import { useRouter } from "expo-router";
 import { lightTheme } from "../../theme";
@@ -7,6 +8,7 @@ import { Dimensions } from "react-native";
 import api from "../../client";
 
 export default function AdminDashboard() {
+  const { t } = useTranslation();
   const router = useRouter();
   const [totalUsers, setTotalUsers] = useState<number | null>(null);
   const [byRole, setByRole] = useState<{ [k: string]: number }>({});
@@ -114,20 +116,20 @@ export default function AdminDashboard() {
 
   return (
   <ScrollView style={Platform.OS === 'web' ? undefined : { flex: 1 }} contentContainerStyle={styles.container} nestedScrollEnabled={true} showsVerticalScrollIndicator={true} keyboardShouldPersistTaps="handled">
-      <Text style={styles.title}>Dashboard</Text>
+      <Text style={styles.title}>{t("admin.dashboard.title")}</Text>
 
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>Usuarios registrados</Text>
+        <Text style={styles.cardTitle}>{t("admin.dashboard.registeredUsers")}</Text>
         <Text style={styles.bigNumber}>{totalUsers ?? "—"}</Text>
       </View>
 
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>Eventos registrados</Text>
+        <Text style={styles.cardTitle}>{t("admin.dashboard.registeredEvents")}</Text>
         <Text style={styles.bigNumber}>{totalEvents ?? "—"}</Text>
       </View>
 
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>Usuarios por rol</Text>
+        <Text style={styles.cardTitle}>{t("admin.dashboard.usersByRole")}</Text>
         <PieChart
           data={pieData}
           width={screenWidth}
@@ -145,7 +147,7 @@ export default function AdminDashboard() {
       </View>
 
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>Eventos por tipo</Text>
+        <Text style={styles.cardTitle}>{t("admin.dashboard.eventsByType")}</Text>
         <PieChart
           data={pieDataEvents}
           width={screenWidth}
@@ -163,7 +165,7 @@ export default function AdminDashboard() {
       </View>
 
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>Usuarios por país (top 8)</Text>
+        <Text style={styles.cardTitle}>{t("admin.dashboard.usersByCountry")}</Text>
         {Object.entries(byCountry)
           .sort((a, b) => b[1] - a[1])
           .slice(0, 8)

@@ -1,4 +1,5 @@
 import React from "react";
+import Avatar from "./Avatar";
 import { View, Text, Image } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { lightTheme } from "../../theme";
@@ -27,17 +28,17 @@ export default function ProfileCard({
         ]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
-        className="p-5"
+        style={{ padding: 20 }}
       >
         <View className="flex-row items-center mb-4">
-          {imageUrl ? (
-            <Image
-              source={{ uri: imageUrl }}
-              className="w-20 h-20 rounded-full border-2 border-white mr-4"
-            />
-          ) : (
-            <View className="w-20 h-20 rounded-full border-2 border-white mr-4 bg-white/20" />
-          )}
+          <Avatar
+            uri={imageUrl}
+            name={name}
+            size={80}
+            borderWidth={2}
+            backgroundColor="rgba(255,255,255,0.25)"
+            style={{ marginRight: 16 }}
+          />
           <View className="flex-1">
             <Text className="text-xl font-bold text-white">{name}</Text>
             <Text className="text-md text-white mt-0.5">{title}</Text>

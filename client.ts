@@ -27,4 +27,46 @@ const api = axios.create({
   },
 });
 
+// Marca para peticiones que no deben disparar la verificación de sesión
+declare module "axios" {
+  interface AxiosRequestConfig {
+    skipAuthCheck?: boolean;
+  }
+}
+
+// ---- Sesión vencida ----
+// El backend responde 403 tanto con un token vencido/inválido (o cuenta deshabilitada)
+// como cuando el usuario no tiene permiso para algo. Por eso el interceptor no cierra la
+// sesión directamente: avisa a AuthProvider, que confirma con /auth/me antes de cerrarla.
+type UnauthorizedHandler = () => void;
+let onUnauthorized: UnauthorizedHandler | null = null;
+
+export const setUnauthorizedHandler = (handler: UnauthorizedHandler | null) => {
+  onUnauthorized = handler;
+};
+
+// Peticiones que no deben disparar la verificación (login/registro, y la propia verificación)
+const SKIP_AUTH_CHECK = ["/auth/login", "/auth/register"];
+
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const status = error?.response?.status;
+    const config = error?.config ?? {};
+    const sentToken = Boolean(
+      config.headers?.Authorization ?? config.headers?.authorization
+    );
+    const url = String(config.url ?? "");
+    if (
+      (status === 401 || status === 403) &&
+      sentToken &&
+      !config.skipAuthCheck &&
+      !SKIP_AUTH_CHECK.some((p) => url.includes(p))
+    ) {
+      onUnauthorized?.();
+    }
+    return Promise.reject(error);
+  }
+);
+
 export default api;

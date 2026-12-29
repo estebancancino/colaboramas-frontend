@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import {
   View,
   Text,
@@ -9,6 +10,7 @@ import AuthLayout from "../layouts/authLayout";
 import { router } from "expo-router";
 
 export default function PreRegister() {
+  const { t } = useTranslation();
   const { width } = useWindowDimensions();
   const cardWidth = Math.min(Math.max(width * 0.85, 300), 500);
 
@@ -22,8 +24,8 @@ export default function PreRegister() {
   return (
     <AuthLayout
       showLogo
-      title="Conecta con tu comunidad"
-      subtitle="La plataforma que une investigadores y comunicadores para crear colaboraciones"
+      title={t("auth.preregister.title")}
+      subtitle={t("auth.preregister.subtitle")}
       card={false}
     >
       <TouchableOpacity
@@ -33,16 +35,16 @@ export default function PreRegister() {
         activeOpacity={0.9}
       >
         <Text className="text-black text-lg font-semibold text-center mb-1">
-          Investigadores
+          {t("auth.preregister.academicTitle")}
         </Text>
         <Text className="text-black text-sm font-medium text-center mb-4">
-          Académicos y estudiantes de postgrado
+          {t("auth.preregister.academicSubtitle")}
         </Text>
 
         {[
-          "Comparte intereses y proyectos",
-          "Conecta con otros investigadores",
-          "Conoce eventos y concursos",
+          t("auth.preregister.shareInterests"),
+          t("auth.preregister.connectResearchers"),
+          t("auth.preregister.discoverEvents"),
         ].map((txt, i) => (
           <View
             key={i}
@@ -62,13 +64,13 @@ export default function PreRegister() {
         activeOpacity={0.9}
       >
         <Text className="text-black text-lg font-semibold text-center mb-1">
-          Comunicador/a
+          {t("auth.preregister.communicatorTitle")}
         </Text>
         <Text className="text-black text-sm font-medium text-center mb-4">
-          Periodistas, divulgadores y profesionales de comunicación
+          {t("auth.preregister.communicatorSubtitle")}
         </Text>
 
-        {["Comparte intereses y proyectos", "Conecta con investigadores"].map(
+        {[t("auth.preregister.shareInterests"), t("auth.preregister.connectWithResearchers")].map(
           (txt, i) => (
             <View
               key={i}
@@ -90,7 +92,7 @@ export default function PreRegister() {
       >
         <View className="p-3 rounded-xl bg-blue-500 shadow">
           <Text className="text-center text-white font-semibold text-base">
-            Volver
+            {t("common.back")}
           </Text>
         </View>
       </TouchableOpacity>

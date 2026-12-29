@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert, Platform, Modal, Pressable, ScrollView as RNScrollView, Image } from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
@@ -29,6 +30,7 @@ const MOCK: EventItem[] = [
 ];
 
 export default function AdminEventDetails() {
+  const { t } = useTranslation();
   const router = useRouter();
   const params = useLocalSearchParams() as Params;
   const id = params.id ?? "";
@@ -79,17 +81,17 @@ export default function AdminEventDetails() {
     }
   };
 
-  if (!event) return <Text style={{ padding: 16 }}>Cargando...</Text>;
+  if (!event) return <Text style={{ padding: 16 }}>{t("common.loading")}</Text>;
 
   const onTogglePublished = async () => {
     try {
       // Backend expects the ban route under /admin/events/:id/ban
       await api.patch(`/admin/events/${id}/ban`);
       await fetchEventDetail();
-      Alert.alert("Éxito", "Estado actualizado correctamente");
+      Alert.alert(t("common.success"), t("admin.user.statusUpdated"));
     } catch (error) {
       console.error("Error toggling event status:", error);
-      Alert.alert("Error", "No se pudo actualizar el estado del evento");
+      Alert.alert(t("common.error"), t("admin.events.statusError"));
     }
   };
 
@@ -98,10 +100,10 @@ export default function AdminEventDetails() {
     try {
       await api.patch(`/admin/events/${id}/type`, { type: String(newType).toUpperCase() });
       await fetchEventDetail();
-      Alert.alert("Éxito", "Tipo actualizado correctamente");
+      Alert.alert(t("common.success"), t("admin.events.typeUpdated"));
     } catch (error) {
       console.error("Error changing event type:", error);
-      Alert.alert("Error", "No se pudo cambiar el tipo de evento");
+      Alert.alert(t("common.error"), t("admin.events.typeError"));
     }
   };
 
@@ -129,11 +131,11 @@ export default function AdminEventDetails() {
           onPress={() => (router.canGoBack() ? router.back() : router.replace("/admin/events"))}
           hitSlop={10}
           accessibilityRole="button"
-          accessibilityLabel="Volver"
+          accessibilityLabel={t("common.back")}
           style={styles.backButton}
         >
           <ArrowLeft size={18} color="#fff" />
-          <Text style={styles.backText}>Volver</Text>
+          <Text style={styles.backText}>{t("common.back")}</Text>
         </Pressable>
         <Text style={styles.headerTitle}>{event.title}</Text>
         <Text style={styles.headerSubtitle}>{event.type} • {event.date}</Text>
@@ -146,38 +148,38 @@ export default function AdminEventDetails() {
             <Image source={{ uri: (event as any).image }} style={styles.cardImage} resizeMode="cover" />
           ) : (
             <View style={styles.cardImagePlaceholder}>
-              <Text style={styles.cardImagePlaceholderText}>Foto</Text>
+              <Text style={styles.cardImagePlaceholderText}>{t("common.photo")}</Text>
             </View>
           )}
         </View>
 
         <View style={styles.rowBetween}>
-          <Text style={styles.label}>Lugar</Text>
+          <Text style={styles.label}>{t("event.place")}</Text>
           <Text style={styles.value}>{event.place}</Text>
         </View>
 
         <View style={styles.rowBetween}>
-          <Text style={styles.label}>Tipo</Text>
+          <Text style={styles.label}>{t("event.type")}</Text>
           <Text style={styles.value}>{event.type}</Text>
         </View>
 
-        <Text style={styles.label}>Descripción</Text>
+        <Text style={styles.label}>{t("event.description")}</Text>
         <Text style={styles.description}>{event.description}</Text>
 
         <View style={styles.actionsRowSingle}>
           <TouchableOpacity style={[styles.actionBtn, published ? styles.activeBtn : styles.inactiveBtn]} onPress={onTogglePublished}>
-            <Text style={[styles.actionText, styles.primaryText]}>{published ? "Activo" : "Inactivo"}</Text>
+            <Text style={[styles.actionText, styles.primaryText]}>{published ? t("common.active") : t("common.inactive")}</Text>
           </TouchableOpacity>
 
           <TouchableOpacity style={[styles.actionBtn, { backgroundColor: color }]} onPress={() => setTypeModalVisible(true)}>
-            <Text style={[styles.actionText, styles.primaryText]}>Editar tipo</Text>
+            <Text style={[styles.actionText, styles.primaryText]}>{t("admin.events.editType")}</Text>
           </TouchableOpacity>
         </View>
 
         <Modal visible={typeModalVisible} transparent animationType="fade" onRequestClose={() => setTypeModalVisible(false)}>
           <View style={styles.modalOverlay}>
             <View style={styles.modalCard}>
-              <Text style={styles.modalTitle}>Seleccionar tipo</Text>
+              <Text style={styles.modalTitle}>{t("admin.events.selectType")}</Text>
               <RNScrollView>
                 {[
                   "Congreso",
@@ -198,7 +200,7 @@ export default function AdminEventDetails() {
                 ))}
               </RNScrollView>
               <Pressable style={styles.modalClose} onPress={() => setTypeModalVisible(false)}>
-                <Text style={styles.modalCloseText}>Cancelar</Text>
+                <Text style={styles.modalCloseText}>{t("common.cancel")}</Text>
               </Pressable>
             </View>
           </View>

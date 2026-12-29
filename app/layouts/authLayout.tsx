@@ -92,7 +92,8 @@ export default function AuthLayout({
                   ]}
                   start={{ x: 0, y: 0 }}
                   end={{ x: 1, y: 1 }}
-                  className="rounded-2xl p-6 shadow-md"
+                  // style y no className: en Android el degradado ignora las clases de Tailwind
+                  style={{ borderRadius: 16, padding: 24, overflow: "hidden", elevation: 3 }}
                 >
                   {children}
                 </LinearGradient>

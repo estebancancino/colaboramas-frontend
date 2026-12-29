@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import i18n from "../../i18n";
 import { useAuth } from "./useAuth";
 
 export default function useRegister() {
@@ -29,19 +30,19 @@ export default function useRegister() {
     setErrors({
       name:
         touched.name && name.trim().length === 0
-          ? "El nombre es obligatorio"
+          ? i18n.t("auth.register.nameRequired")
           : "",
       email:
         touched.email && !emailRegex.test(email)
-          ? "Correo inválido"
+          ? i18n.t("auth.register.invalidEmail")
           : "",
       password:
         touched.password && password.length < 6
-          ? "La contraseña debe tener al menos 6 caracteres"
+          ? i18n.t("auth.register.shortPassword")
           : "",
       confirmPassword:
         touched.confirmPassword && confirmPassword !== password
-          ? "Las contraseñas no coinciden"
+          ? i18n.t("auth.register.passwordMismatch")
           : "",
     });
   }, [name, email, password, confirmPassword, touched]);

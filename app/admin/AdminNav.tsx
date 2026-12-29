@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { TouchableOpacity, Text, StyleSheet, Platform } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
@@ -7,6 +8,7 @@ import { lightTheme } from "../../theme";
 import { useRouter, useSegments } from "expo-router";
 
 export default function AdminNav() {
+  const { t } = useTranslation();
   const router = useRouter();
   const segments = useSegments();
   const insets = useSafeAreaInsets();
@@ -18,10 +20,10 @@ export default function AdminNav() {
   const currentRoute = segments[segments.length - 1] || "index";
 
   const items = [
-    { label: "Resumen", icon: "mdi:home-outline", route: "/admin" },
+    { label: t("admin.nav.summary"), icon: "mdi:home-outline", route: "/admin" },
     // use a single-user icon for the Usuarios tab
-    { label: "Usuarios", icon: "mdi:account-circle-outline", route: "/admin/users" },
-    { label: "Eventos", icon: "mdi:calendar", route: "/admin/events" },
+    { label: t("admin.nav.users"), icon: "mdi:account-circle-outline", route: "/admin/users" },
+    { label: t("admin.nav.events"), icon: "mdi:calendar", route: "/admin/events" },
   ];
 
   const BAR_HEIGHT = Platform.OS === "web" ? 70 : 64;

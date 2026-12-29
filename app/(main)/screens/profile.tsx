@@ -10,6 +10,7 @@ import {
 import * as ImagePicker from "expo-image-picker";
 import { LinearGradient } from "expo-linear-gradient";
 import { lightTheme } from "../../../theme";
+import Avatar from "../../components/Avatar";
 import { useUser } from "../../../src/hooks/useUser";
 import { useLogout } from "../../../src/hooks/useLogOut";
 import { useUpdateUser } from "../../../src/hooks/useUpdateUser";
@@ -103,8 +104,17 @@ export default function ProfileScreen() {
       </Text>
 
       <TouchableOpacity
-        className="self-end mr-5 mb-2 bg-primary-purple px-4 py-2 rounded-xl"
+        className="self-end mr-5 mb-2 px-4 py-2 rounded-xl"
+        style={{
+          backgroundColor: lightTheme.colors["primary-purple"],
+          elevation: 3,
+          shadowColor: "#000",
+          shadowOpacity: 0.2,
+          shadowRadius: 3,
+          shadowOffset: { width: 0, height: 1 },
+        }}
         onPress={() => setIsEditing(true)}
+        accessibilityRole="button"
       >
         <Text className="text-white font-semibold">
           {t("profile.edit")}
@@ -118,17 +128,12 @@ export default function ProfileScreen() {
           onPress={isEditing ? pickImage : undefined}
           className="self-center mb-4"
         >
-          <Image
-            source={{
-              uri: form.imageUrl || "https://i.ibb.co/Y3N0wbh/default-avatar.png",
-            }}
-            style={{
-              width: 120,
-              height: 120,
-              borderRadius: 60,
-              borderWidth: 2,
-              borderColor: lightTheme.colors["primary-purple"],
-            }}
+          <Avatar
+            uri={form.imageUrl}
+            name={form.username || user?.username}
+            size={120}
+            borderWidth={2}
+            borderColor={lightTheme.colors["primary-purple"]}
           />
           {isEditing && (
             <Text className="text-center text-primary-purple">
@@ -200,7 +205,8 @@ function GradientLabel({ text }: { text: string }) {
       ]}
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 1 }}
-      className="self-start rounded-r-xl px-5 py-1"
+      // style y no className: en Android el degradado ignora las clases de Tailwind
+      style={{ alignSelf: "flex-start", borderTopRightRadius: 12, borderBottomRightRadius: 12, paddingHorizontal: 20, paddingVertical: 4 }}
     >
       <Text className="text-white">{text}</Text>
     </LinearGradient>

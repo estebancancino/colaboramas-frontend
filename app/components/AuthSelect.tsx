@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import {
   View,
   Text,
@@ -10,6 +11,7 @@ import {
 } from "react-native";
 
 export default function Select({ label, options, value, onSelect }) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [selectedValue, setSelectedValue] = useState(value);
   const [searchText, setSearchText] = useState("");
@@ -108,7 +110,7 @@ export default function Select({ label, options, value, onSelect }) {
                 ListEmptyComponent={
                   <View className="px-4 py-3">
                     <Text className="text-gray-500 text-center italic">
-                      No hay opciones disponibles
+                      {t("common.noOptions")}
                     </Text>
                   </View>
                 }

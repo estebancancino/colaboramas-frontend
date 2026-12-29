@@ -78,7 +78,7 @@ export default function AcademicoEventDetail() {
     return (
       <View style={{ padding: 16 }}>
         {backButton(false)}
-        <Text style={{ marginTop: 16 }}>Cargando...</Text>
+        <Text style={{ marginTop: 16 }}>{t("common.loading")}</Text>
       </View>
     );
   }
@@ -100,13 +100,16 @@ export default function AcademicoEventDetail() {
   const color = TYPE_COLOR[typeKey] ?? TYPE_COLOR[upperKey] ?? "#6B31E8";
 
   const { date: formattedDate, time: formattedTime } = formatDateTime(event.date);
+  // El backend envía el tipo en mayúsculas (CHARLA): se muestra traducido (Charla / Talk)
+  const typeName = typeKey ? typeKey.charAt(0).toUpperCase() + typeKey.slice(1).toLowerCase() : "";
+  const typeLabel = typeName ? t(`event.types.${typeName}`, { defaultValue: typeName }) : "";
 
   return (
     <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
       <LinearGradient colors={[color, `${color}CC`]} style={styles.header}>
         {backButton(true)}
         <Text style={styles.headerTitle}>{event.title}</Text>
-        <Text style={styles.headerSubtitle}>{event.type} • {formattedDate}{formattedTime ? ` • ${formattedTime}` : ""}</Text>
+        <Text style={styles.headerSubtitle}>{typeLabel} • {formattedDate}{formattedTime ? ` • ${formattedTime}` : ""}</Text>
       </LinearGradient>
 
       <View style={styles.card}>
@@ -115,22 +118,22 @@ export default function AcademicoEventDetail() {
             <Image source={{ uri: event.image }} style={styles.cardImage} resizeMode="cover" />
           ) : (
             <View style={styles.cardImagePlaceholder}>
-              <Text style={styles.cardImagePlaceholderText}>Foto</Text>
+              <Text style={styles.cardImagePlaceholderText}>{t("common.photo")}</Text>
             </View>
           )}
         </View>
 
         <View style={styles.rowBetween}>
-          <Text style={styles.label}>Lugar</Text>
+          <Text style={styles.label}>{t("event.place")}</Text>
           <Text style={styles.value}>{event.place}</Text>
         </View>
 
         <View style={styles.rowBetween}>
-          <Text style={styles.label}>Tipo</Text>
-          <Text style={styles.value}>{event.type}</Text>
+          <Text style={styles.label}>{t("event.type")}</Text>
+          <Text style={styles.value}>{typeLabel}</Text>
         </View>
 
-        <Text style={styles.label}>Descripción</Text>
+        <Text style={styles.label}>{t("event.description")}</Text>
         <Text style={styles.description}>{event.description}</Text>
       </View>
     </ScrollView>

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   View,
   Text,
@@ -13,6 +14,7 @@ import { useAuth } from "../../src/hooks/useAuth";
 import AuthLayout from "../layouts/authLayout";
 
 export default function Login() {
+  const { t } = useTranslation();
   const router = useRouter();
   const { signIn } = useAuth();
 
@@ -27,19 +29,19 @@ export default function Login() {
   };
   const handleLogin = async () => {
     if (!email || !password) {
-      Alert.alert("Error", "Debes ingresar tu correo y contraseña");
+      Alert.alert(t("common.error"), t("auth.login.missingFields"));
       return;
     }
 
     if (!validateEmail(email)) {
-      Alert.alert("Correo inválido", "Ingresa un correo electrónico válido.");
+      Alert.alert(t("auth.login.invalidEmailTitle"), t("auth.login.invalidEmailBody"));
       return;
     }
 
     if (password.length < 6) {
       Alert.alert(
-        "Contraseña demasiado corta",
-        "La contraseña debe tener al menos 6 caracteres."
+        t("auth.login.shortPasswordTitle"),
+        t("auth.login.shortPasswordBody")
       );
       return;
     }
@@ -59,13 +61,13 @@ export default function Login() {
     } catch (error) {
       if (error.message === "timeout") {
         Alert.alert(
-          "Error",
-          "El servidor no respondió. Verifica tu correo o intenta más tarde."
+          t("common.error"),
+          t("auth.login.timeout")
         );
       } else {
         Alert.alert(
-          "Error",
-          "Correo o contraseña incorrectos. Verifica tus datos e inténtalo nuevamente."
+          t("common.error"),
+          t("auth.login.wrongCredentials")
         );
       }
     } finally {
@@ -75,8 +77,8 @@ export default function Login() {
 
   return (
     <AuthLayout
-      title="Iniciar Sesión"
-      subtitle="Conéctate con la comunidad académica y comparte tu experiencia"
+      title={t("auth.login.title")}
+      subtitle={t("auth.login.subtitle")}
       showLogo
     >
       <View style={styles.inputContainer}>
@@ -84,7 +86,7 @@ export default function Login() {
         <View style={{ width: 8 }} />
         <TextInput
           style={styles.input}
-          placeholder="Correo electrónico"
+          placeholder={t("auth.fields.email")}
           value={email}
           onChangeText={setEmail}
           placeholderTextColor="#3b82f6"
@@ -97,7 +99,7 @@ export default function Login() {
         <View style={{ width: 8 }} />
         <TextInput
           style={styles.input}
-          placeholder="Contraseña"
+          placeholder={t("auth.fields.password")}
           value={password}
           onChangeText={setPassword}
           placeholderTextColor="#3b82f6"
@@ -118,12 +120,12 @@ export default function Login() {
         disabled={loading}
       >
         <Text style={styles.loginButtonText}>
-          {loading ? "Ingresando..." : "Iniciar Sesión"}
+          {loading ? t("auth.login.submitting") : t("auth.login.title")}
         </Text>
       </TouchableOpacity>
 
       <TouchableOpacity onPress={() => router.push("/auth/preregister")}>
-        <Text style={styles.registerLink}>¿No tienes cuenta? Regístrate</Text>
+        <Text style={styles.registerLink}>{t("auth.login.noAccount")}</Text>
       </TouchableOpacity>
     </AuthLayout>
   );
