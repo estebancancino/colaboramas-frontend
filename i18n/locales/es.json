@@ -28,14 +28,20 @@
     "privacy": "Privacidad y seguridad",
     "about": "Acerca de",
     "deleteAccount": "Eliminar cuenta",
-    "deleteConfirmMessage": "Esta acción es permanente y no se puede deshacer. ¿Deseas continuar?",
+    "deleteConfirmMessage": "Se borrarán para siempre tu perfil, tu foto, tus solicitudes y contactos, y los eventos que publicaste. No se puede deshacer. ¿Deseas continuar?",
     "deleteConfirmButton": "Eliminar",
     "termsOfService": "Términos de servicio",
     "appInfo": "Información de la app",
     "logout": "Cerrar sesión",
     "logoutConfirmMessage": "¿Estás seguro que deseas cerrar sesión?",
     "logoutConfirmButton": "Cerrar sesión",
-    "cancel": "Cancelar"
+    "cancel": "Cancelar",
+    "deleting": "Eliminando...",
+    "deleteErrorTitle": "No se pudo eliminar la cuenta",
+    "deleteError": "Revisa tu conexión e inténtalo de nuevo.",
+    "deleteOnlyAdmin": "Eres el único administrador. Asigna ese rol a otra persona antes de eliminar tu cuenta.",
+    "deletedTitle": "Cuenta eliminada",
+    "deletedBody": "Tu cuenta y tus datos fueron eliminados."
   },
   "sendMessageModal": {
     "title": "Enviar mensaje a {{name}}",

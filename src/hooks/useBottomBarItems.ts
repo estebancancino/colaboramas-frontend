@@ -1,5 +1,5 @@
 import { useSegments } from "expo-router";
-import { useUser } from "../../src/hooks/useUser";
+import { useUser } from "./useUser";
 import { useTranslation } from "react-i18next";
 
 export function useBottomBarItems() {

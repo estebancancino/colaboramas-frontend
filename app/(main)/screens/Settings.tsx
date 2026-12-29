@@ -12,6 +12,7 @@ import { lightTheme } from "../../../theme";
 import { useRouter } from "expo-router";
 import useSettings from "../../../src/hooks/useSettings";
 import { useTranslation } from "react-i18next";
+import { useDeleteAccount } from "../../../src/hooks/useDeleteAccount";
 
 export default function Settings() {
   const router = useRouter();
@@ -26,6 +27,7 @@ export default function Settings() {
     logout: handleLogout,
   } = useSettings();
   const { t } = useTranslation();
+  const { deleteAccount, deleting } = useDeleteAccount();
 
   return (
     <View className="flex-1 bg-color-light-base-muted-foreground p-4">
@@ -112,17 +114,19 @@ export default function Settings() {
         {/* BOTÓN ELIMINAR CUENTA */}
         <TouchableOpacity
           className="bg-white py-3 rounded-xl shadow-sm border border-red-500"
+          disabled={deleting}
+          style={{ opacity: deleting ? 0.6 : 1 }}
           onPress={() =>
             openModal({
               title: t("settings.deleteAccount"),
               message: t("settings.deleteConfirmMessage"),
               confirmText: t("settings.deleteConfirmButton"),
-              onConfirm: () => console.log("Eliminar cuenta confirmada"),
+              onConfirm: deleteAccount,
             })
           }
         >
           <Text className="text-red-600 text-center text-lg font-semibold">
-            {t("settings.deleteAccount")}
+            {t(deleting ? "settings.deleting" : "settings.deleteAccount")}
           </Text>
         </TouchableOpacity>
       </View>
