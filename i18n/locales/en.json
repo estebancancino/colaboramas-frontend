@@ -28,14 +28,20 @@
     "privacy": "Privacy and security",
     "about": "About",
     "deleteAccount": "Delete account",
-    "deleteConfirmMessage": "This action is permanent and can't be undone. Do you want to continue?",
+    "deleteConfirmMessage": "Your profile, photo, requests and contacts, and the events you published will be permanently deleted. This can't be undone. Do you want to continue?",
     "deleteConfirmButton": "Delete",
     "termsOfService": "Terms of service",
     "appInfo": "App information",
     "logout": "Log out",
     "logoutConfirmMessage": "Are you sure you want to log out?",
     "logoutConfirmButton": "Log out",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "deleting": "Deleting...",
+    "deleteErrorTitle": "The account could not be deleted",
+    "deleteError": "Check your connection and try again.",
+    "deleteOnlyAdmin": "You are the only administrator. Give that role to someone else before deleting your account.",
+    "deletedTitle": "Account deleted",
+    "deletedBody": "Your account and your data were deleted."
   },
   "sendMessageModal": {
     "title": "Send message to {{name}}",
